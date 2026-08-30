@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulado · Imunoparasitologia PA3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tinta:#12312A;
+  --tinta-2:#1D5348;
+  --papel:#EDF1EC;
+  --papel-2:#FFFFFF;
+  --linha:#D3DDD6;
+  --ambar:#B4761B;
+  --ambar-bg:#FBF0DC;
+  --teal:#0E7C6B;
+  --teal-bg:#DDF0EB;
+  --erro:#A83232;
+  --erro-bg:#FBE7E4;
+  --texto:#1B2622;
+  --suave:#5B6A64;
+  --raio:14px;
+  --sombra:0 1px 2px rgba(18,49,42,.06), 0 8px 24px rgba(18,49,42,.07);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--papel);
+  color:var(--texto);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 80px}
+a{color:var(--tinta-2)}
+
+/* ---------- cabeçalho ---------- */
+.topo{background:var(--tinta);color:#EAF2EE;padding:26px 0 22px;margin-bottom:26px}
+.topo .wrap{padding-bottom:0}
+.eyebrow{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:#8FBDB0;margin:0 0 6px
+}
+.topo h1{
+  font-family:Newsreader,Georgia,serif;font-weight:600;
+  font-size:clamp(26px,5vw,38px);line-height:1.1;margin:0 0 6px;letter-spacing:-.01em
+}
+.topo p{margin:0;color:#B8D2C9;font-size:14.5px;max-width:60ch}
+
+/* ---------- cartões ---------- */
+.card{
+  background:var(--papel-2);border:1px solid var(--linha);
+  border-radius:var(--raio);padding:22px;margin-bottom:18px;box-shadow:var(--sombra)
+}
+.card h2{
+  font-family:Newsreader,Georgia,serif;font-size:21px;font-weight:600;
+  margin:0 0 4px;letter-spacing:-.01em
+}
+.card .sub{color:var(--suave);font-size:14px;margin:0 0 16px}
+
+/* ---------- controles ---------- */
+.grupo{margin-bottom:20px}
+.rotulo{
+  font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--suave);display:block;margin-bottom:9px
+}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  border:1px solid var(--linha);background:#fff;color:var(--texto);
+  border-radius:999px;padding:7px 14px;font-size:14px;font-family:inherit;
+  cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:7px
+}
+.chip:hover{border-color:var(--tinta-2)}
+.chip[aria-pressed="true"]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.chip .n{
+  font-family:"IBM Plex Mono",monospace;font-size:11px;opacity:.65
+}
+.linha-acoes{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px}
+.mini{
+  background:none;border:none;color:var(--tinta-2);font:inherit;font-size:13px;
+  text-decoration:underline;cursor:pointer;padding:2px 0
+}
+select,input[type=number]{
+  font:inherit;font-size:15px;padding:9px 12px;border:1px solid var(--linha);
+  border-radius:10px;background:#fff;color:var(--texto);min-width:120px
+}
+.switch{display:flex;align-items:center;gap:10px;font-size:14.5px;margin-bottom:9px;cursor:pointer}
+.switch input{width:18px;height:18px;accent-color:var(--tinta-2);cursor:pointer}
+.btn{
+  font:inherit;font-weight:600;font-size:15px;border:none;border-radius:11px;
+  padding:13px 22px;cursor:pointer;transition:.15s
+}
+.btn-forte{background:var(--tinta);color:#fff}
+.btn-forte:hover{background:var(--tinta-2)}
+.btn-leve{background:#fff;color:var(--tinta);border:1px solid var(--linha)}
+.btn-leve:hover{border-color:var(--tinta-2)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* ---------- selos ---------- */
+.selo{
+  font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;padding:4px 9px;border-radius:6px;white-space:nowrap
+}
+.selo-antiga{background:var(--ambar-bg);color:var(--ambar)}
+.selo-inedita{background:var(--teal-bg);color:var(--teal)}
+.selo-tema{background:#EDF1EC;color:var(--suave)}
+
+/* ---------- prova ---------- */
+.barra{display:flex;gap:3px;margin-bottom:18px}
+.barra span{flex:1;height:5px;border-radius:3px;background:var(--linha);transition:.2s}
+.barra span.feita{background:var(--tinta-2)}
+.barra span.atual{background:var(--ambar)}
+.cabQ{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.contador{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--suave)}
+.selos{display:flex;gap:6px;flex-wrap:wrap}
+.enunciado{font-size:17px;line-height:1.6;margin:0 0 18px}
+.alts{display:flex;flex-direction:column;gap:9px;margin-bottom:16px}
+.alt{
+  display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;
+  background:#fff;border:1px solid var(--linha);border-radius:11px;
+  padding:13px 15px;font:inherit;font-size:15.5px;line-height:1.5;
+  cursor:pointer;transition:.12s;color:var(--texto)
+}
+.alt:hover:not(:disabled){border-color:var(--tinta-2);background:#FAFCFB}
+.alt:disabled{cursor:default}
+.alt .letra{
+  font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;
+  color:var(--suave);flex:none;width:18px;padding-top:1px
+}
+.alt.certa{border-color:var(--teal);background:var(--teal-bg)}
+.alt.certa .letra{color:var(--teal)}
+.alt.errada{border-color:var(--erro);background:var(--erro-bg)}
+.alt.errada .letra{color:var(--erro)}
+.alt.marcada{border-color:var(--tinta);background:#F3F7F5}
+.feedback{
+  border-left:3px solid var(--tinta-2);background:#F5F8F6;
+  border-radius:0 10px 10px 0;padding:13px 16px;margin-bottom:16px;font-size:15px
+}
+.feedback strong{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:5px;color:var(--tinta-2)}
+.feedback.ok{border-color:var(--teal)}
+.feedback.ok strong{color:var(--teal)}
+.feedback.nok{border-color:var(--erro)}
+.feedback.nok strong{color:var(--erro)}
+.navQ{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.navQ .direita{margin-left:auto;display:flex;gap:10px}
+
+/* ---------- resultado ---------- */
+.placar{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.nota{font-family:Newsreader,Georgia,serif;font-size:52px;font-weight:600;line-height:1}
+.nota small{font-size:22px;color:var(--suave)}
+.tabela{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px}
+.tabela th{
+  text-align:left;font-family:"IBM Plex Mono",monospace;font-size:10.5px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--suave);
+  font-weight:500;padding:6px 8px;border-bottom:1px solid var(--linha)
+}
+.tabela td{padding:9px 8px;border-bottom:1px solid #EEF2F0}
+.tabela td:last-child,.tabela th:last-child{text-align:right}
+.bar{height:6px;border-radius:3px;background:var(--linha);overflow:hidden;min-width:70px}
+.bar i{display:block;height:100%;background:var(--tinta-2)}
+.revisao{margin-top:8px}
+.rev-item{border:1px solid var(--linha);border-radius:12px;padding:16px;margin-bottom:12px;background:#fff}
+.rev-item .enunciado{font-size:15.5px;margin-bottom:12px}
+.rev-linha{font-size:14.5px;margin:4px 0}
+.rev-linha b{font-weight:600}
+.tag-sua{color:var(--erro)}
+.tag-cor{color:var(--teal)}
+.oculto{display:none}
+footer{color:var(--suave);font-size:13px;text-align:center;padding:10px 20px 40px;max-width:700px;margin:0 auto}
+@media (max-width:560px){
+  .card{padding:17px}
+  .enunciado{font-size:16px}
+  .alt{font-size:15px}
+  .nota{font-size:42px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <p class="eyebrow">Centro Universitário Souza Marques · Medicina</p>
+    <h1>Simulado de Imunoparasitologia — 3ª Prova</h1>
+    <p>Questões das provas antigas e questões inéditas escritas a partir da revisão relâmpago. Cada questão vem marcada com a origem e o tema.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ CONFIGURAÇÃO ============ -->
+  <section id="setup">
+    <div class="card">
+      <h2>Montar a rodada</h2>
+      <p class="sub" id="resumoBanco"></p>
+
+      <div class="grupo">
+        <span class="rotulo">Origem das questões</span>
+        <div class="chips" id="filtroFonte"></div>
+      </div>
+
+      <div class="grupo">
+        <span class="rotulo">Temas</span>
+        <div class="chips" id="filtroTema"></div>
+        <div class="linha-acoes">
+          <button class="mini" id="todosTemas">Marcar todos</button>
+          <button class="mini" id="nenhumTema">Limpar</button>
+        </div>
+      </div>
+
+      <div class="grupo">
+        <span class="rotulo">Quantas questões</span>
+        <select id="qtd">
+          <option value="10">10 questões</option>
+          <option value="20" selected>20 questões</option>
+          <option value="40">40 questões</option>
+          <option value="0">Todas as disponíveis</option>
+        </select>
+      </div>
+
+      <div class="grupo">
+        <span class="rotulo">Como responder</span>
+        <label class="switch"><input type="checkbox" id="optImediato" checked> Mostrar a resposta logo depois de marcar</label>
+        <label class="switch"><input type="checkbox" id="optEmbaralhaQ" checked> Embaralhar a ordem das questões</label>
+        <p class="sub" style="margin:2px 0 0">As alternativas são embaralhadas a cada rodada. No computador dá para responder com as teclas 1 a 4 e navegar com as setas.</p>
+      </div>
+
+      <button class="btn btn-forte" id="comecar">Começar simulado</button>
+      <p class="sub" id="avisoSelecao" style="margin:12px 0 0"></p>
+    </div>
+  </section>
+
+  <!-- ============ PROVA ============ -->
+  <section id="quiz" class="oculto">
+    <div class="barra" id="barra"></div>
+    <div class="card">
+      <div class="cabQ">
+        <span class="contador" id="contador"></span>
+        <span class="selos" id="selos"></span>
+      </div>
+      <p class="enunciado" id="enunciado"></p>
+      <div class="alts" id="alts"></div>
+      <div id="feedback"></div>
+      <div class="navQ">
+        <button class="btn btn-leve" id="voltar">Voltar</button>
+        <div class="direita">
+          <button class="btn btn-leve" id="encerrar">Encerrar agora</button>
+          <button class="btn btn-forte" id="avancar">Avançar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESULTADO ============ -->
+  <section id="result" class="oculto">
+    <div class="card">
+      <h2>Resultado</h2>
+      <div class="placar">
+        <span class="nota" id="notaFinal"></span>
+        <span class="sub" id="detalheNota" style="margin:0"></span>
+      </div>
+      <div class="linha-acoes" style="margin-top:16px">
+        <button class="btn btn-forte" id="refazerErradas">Refazer só as que errei</button>
+        <button class="btn btn-leve" id="novaRodada">Nova rodada</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Por tema</h2>
+      <p class="sub">Onde vale gastar o tempo que sobrou.</p>
+      <table class="tabela" id="tabTema"></table>
+    </div>
+
+    <div class="card">
+      <h2>Por origem</h2>
+      <table class="tabela" id="tabFonte"></table>
+    </div>
+
+    <div class="card">
+      <h2>Revisão</h2>
+      <p class="sub">Suas respostas, o gabarito e o porquê.</p>
+      <div class="linha-acoes" style="margin-bottom:14px">
+        <button class="chip" id="filtroRev" aria-pressed="false">Mostrar só os erros</button>
+      </div>
+      <div class="revisao" id="revisao"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Material de estudo feito por alunos, sem valor oficial. As questões inéditas seguem a revisão relâmpago (Guia de Vigilância em Saúde 2024, PCDT de Hanseníase, manuais de leishmanioses e hepatites, Coura, Murray e Jawetz); confira com os professores os pontos em que guias e livros-texto divergem.
+</footer>
+
+<script>
+const QUESTOES = [
+
+/* ==================================================================
+   BLOCO 1 — PROVAS ANTIGAS
+   PA3 Turma 123 (13/09/2021) — 40 questões objetivas
+   ================================================================== */
+{f:"antiga",p:"PA3 2021 · T123",t:"Staphylococcus aureus",
+ q:"Staphylococcus aureus pode ser tóxico para neutrófilos, polimorfonucleares, monócitos e macrófagos e pode induzir necrose tecidual. Essas ações são possíveis graças a qual fator de virulência?",
+ o:["Leucocidina.","Hemolisina.","Coagulase.","Catalase."],c:0,
+ e:"A leucocidina é a toxina com ação sobre leucócitos e necrose tecidual. Catalase e coagulase são fatores de evasão, e as hemolisinas agem sobre hemácias."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Rubéola e SRC",
+ q:"Ao nascimento, de mãe com confirmação laboratorial de rubéola, o recém-nascido apresentou catarata, problemas cardíacos e surdez. O diagnóstico é:",
+ o:["Síndrome da rubéola congênita, por vírus que influencia a síntese macromolecular e a divisão celular humana.","Síndrome da rubéola congênita, por vírus que não influencia a síntese macromolecular e a divisão celular humana.","Rubéola pós-natal, por vírus que não influencia a síntese macromolecular e a divisão celular humana.","Rubéola pós-natal, por vírus que influencia a síntese macromolecular e a divisão celular humana."],c:0,
+ e:"A tríade clássica da SRC é surdez neurossensorial, catarata/retinopatia e cardiopatia. O vírus interfere na divisão celular e na síntese macromolecular do embrião, daí os defeitos de múltiplos órgãos."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Streptococcus pyogenes",
+ q:"Menino de 3 anos, com 'dor de garganta' há 4 meses, evolui com edema de face, edema de membros inferiores e hematúria. Diagnóstico de glomerulonefrite difusa aguda pós-estreptocócica. Ela é causada por:",
+ o:["Depósito de imunocomplexos, em excesso, nas membranas dos glomérulos renais, ativando o complemento e formando inflamação.","Depósito de antígenos bacterianos, em pequenas quantidades, nas membranas dos glomérulos renais, inibindo o complemento.","Depósito de imunocomplexos, em pequenas quantidades, inibindo o complemento e formando inflamação.","Depósito de antígenos bacterianos, em excesso, ativando o complemento e formando inflamação."],c:0,
+ e:"A GNPE é doença por imunocomplexos depositados na membrana basal glomerular, com ativação do complemento (consumo de C3 com C4 normal) e inflamação."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Toxoplasmose",
+ q:"Gestante em pré-natal desde o terceiro mês, soronegativa para toxoplasmose. Que conduta foi tomada para o acompanhamento?",
+ o:["Sorologia mensal para toxoplasmose e, durante a gestação, evitar ingestão de alimentos crus ou mal cozidos, além de não ter contato com gatos.","Evitar contato com gatos, sem outros cuidados ou exames durante a gravidez, repetindo a sorologia só após o parto.","Evitar alimentos crus ou mal cozidos e contato com gatos, sem outros exames durante a gravidez.","Sorologia mensal e evitar gatos, sem outras medidas, já que gatos são os únicos transmissores para o ser humano."],c:0,
+ e:"Gestante suscetível exige sorologia seriada durante toda a gestação mais as medidas de profilaxia alimentar e ambiental — carne bem passada, lavar vegetais e evitar contato com fezes de gato."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Hepatites virais",
+ q:"A hepatite B crônica é caracterizada por:",
+ o:["Manutenção de HBsAg no soro do paciente por mais de 6 meses de doença.","Desaparecimento de HBeAg no soro nos primeiros 6 meses de doença.","Manutenção de anti-HBc IgM no soro por mais de 6 meses de doença.","Desaparecimento de HBsAg no soro nos primeiros 6 meses de doença."],c:0,
+ e:"A persistência do HBsAg por mais de 6 meses define cronificação. O anti-HBc IgM marca a fase aguda e o desaparecimento do HBsAg indica resolução."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Giardíase",
+ q:"A confirmação diagnóstica da giardíase é dada pela identificação de:",
+ o:["Cistos em fezes formadas ou de trofozoítas em fezes diarreicas.","Trofozoítas em fezes formadas ou de cistos em fezes diarreicas.","Oocistos em fezes formadas ou de larvas em fezes diarreicas.","Ovos em fezes formadas ou de larvas em fezes diarreicas."],c:0,
+ e:"Regra que vale para os protozoários intestinais: fezes formadas trazem cistos (formas de resistência), fezes diarreicas trazem trofozoítas, arrastados antes de encistar."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Rotavírus e viroses entéricas",
+ q:"Sobre a prevenção da rotavirose, é correto afirmar:",
+ o:["A vacina deve ser ministrada em duas doses: a primeira aos dois meses de vida e a segunda aos quatro meses.","A vacina deve ser ministrada em dose única aos dois meses de vida.","A vacina deve ser ministrada em duas doses: a primeira aos cinco meses e a segunda aos oito meses.","A vacina deve ser ministrada em dose única aos seis meses de vida."],c:0,
+ e:"Vacina oral de rotavírus humano: duas doses, aos 2 e aos 4 meses, com limites rígidos de idade para início e término do esquema."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Hepatites virais",
+ q:"Sobre a hepatite B, é correto afirmar:",
+ o:["O paciente com HBsAg e anti-HBc IgM no soro, com menos de 6 meses de doença, está na fase aguda.","O paciente com HBsAg e anti-HBc IgM no soro, com menos de 6 meses de doença, não está na fase aguda.","O paciente com HBsAg e anti-HBc IgM no soro, com menos de 6 meses de doença, está na fase crônica.","O paciente com HBsAg e anti-HBc IgM no soro, com menos de 6 meses de doença, está curado."],c:0,
+ e:"HBsAg reagente indica infecção atual e o anti-HBc IgM marca infecção recente: os dois juntos, com menos de 6 meses de evolução, definem hepatite B aguda."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Doença de Chagas",
+ q:"Homem de 60 anos com comprometimento progressivo da função contrátil e do ritmo cardíaco; morou em casa de pau a pique no interior de Minas Gerais quando criança. Qual o método diagnóstico mais apropriado para confirmar doença de Chagas?",
+ o:["Sorologia.","Esfregaço sanguíneo.","Gota espessa.","Aspirado de medula óssea."],c:0,
+ e:"Quadro cardíaco décadas após a exposição é fase crônica, com parasitemia baixa e intermitente: o diagnóstico é sorológico, com dois testes de princípios distintos."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Sarampo",
+ q:"O vírus do sarampo consegue infectar praticamente todas as células do corpo por causa do receptor de superfície chamado:",
+ o:["CD46, que regula o sistema complemento e se encontra em todas as células nucleadas humanas.","CD150, que regula o MHC de classe I e se encontra em todas as células nucleadas.","CD16, que regula o MHC de classe II e se encontra em todas as células nucleadas.","Nectina-4, que regula o sistema complemento e se encontra em todas as células nucleadas humanas."],c:0,
+ e:"CD46 (MCP) é regulador do complemento (cliva C3b/C4b) presente em toda célula nucleada humana. CD150/SLAM é restrito a células imunes e a nectina-4 é epitelial."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Amebíase",
+ q:"Em relação à forma de transmissão da Entamoeba histolytica ao homem, assinale a alternativa correta:",
+ o:["Transmissão por ingestão de cistos maduros em água ou alimentos crus.","Transmissão por ingestão de trofozoítas em água ou alimentos crus.","Transmissão por ingestão de oocistos na musculatura de bovinos.","Transmissão por ingestão de ovos larvados em água ou alimentos crus."],c:0,
+ e:"O cisto tetranucleado é a forma infectante e de resistência; o trofozoíto é frágil e não sobrevive ao suco gástrico."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Caxumba",
+ q:"O vírus da caxumba, na sua replicação, diminui a resposta antiviral mediada por interferon, bloqueando a sinalização e limitando a produção de IFN. Essa característica é mediada pela proteína viral chamada:",
+ o:["Proteína V.","Proteína F.","Proteína NP.","Proteína L."],c:0,
+ e:"Nos paramixovírus, as proteínas não estruturais V e C silenciam a resposta inata e reduzem o efeito dos interferons. F faz fusão, NP protege o RNA e L é a polimerase."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Hanseníase",
+ q:"As reações hansênicas podem ocorrer após o tratamento da hanseníase, cada uma com um tipo de resposta imunológica envolvida. Assinale a correta:",
+ o:["A reação hansênica do tipo 1 é uma resposta imune celular exagerada.","A reação hansênica do tipo 2 é uma resposta celular exagerada.","A reação hansênica do tipo 1 é uma resposta humoral exagerada.","A reação hansênica do tipo 2 é uma resposta humoral diminuída."],c:0,
+ e:"Tipo 1 (reversa) é hipersensibilidade celular, com sinais restritos aos locais dos antígenos. Tipo 2 (eritema nodoso hansênico) é mediada por imunocomplexos, com quadro sistêmico."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Tétano",
+ q:"As toxinas produzidas pelo agente causador do tétano e suas características são:",
+ o:["Tetanolisina: propriedade hemolítica e cardiotóxica; tetanospasmina: liga-se no sistema nervoso.","Tetanolisina: liga-se no sistema nervoso; tetanospasmina: propriedade hemolítica e cardiotóxica.","Tetanospasmina: liga-se no sistema nervoso; verotoxina: propriedade hemolítica e cardiotóxica.","Tetanolisina: aumenta o cálcio intracelular; verotoxina: liga-se no sistema nervoso."],c:0,
+ e:"As formas vegetativas produzem duas toxinas: tetanolisina (hemolítica e cardiotóxica) e tetanospasmina (neurotoxina responsável pelo quadro clínico)."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Staphylococcus aureus",
+ q:"Sendo o S. aureus microrganismo muito comum em infecções hospitalares, qual a importância do teste de suscetibilidade aos antimicrobianos para esta espécie no ambiente nosocomial?",
+ o:["Verificar o perfil de resistência aos diversos antimicrobianos, pois há variação de S. aureus em relação à resistência.","Verificar o perfil de resistência, pois há um único tipo de S. aureus em relação à resistência.","Confirmar a presença de S. aureus, a fim de utilizar o tratamento correto.","Diferenciar S. aureus de Streptococcus pyogenes e assim escolher o tratamento correto."],c:0,
+ e:"As cepas variam muito (MSSA, MRSA, CA-MRSA, VISA, VRSA), então o antibiograma orienta a terapia e a vigilância epidemiológica do hospital."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Leptospirose",
+ q:"No diagnóstico laboratorial da leptospirose, alguns parâmetros laboratoriais não específicos auxiliam no diagnóstico ou excluem a doença. Esses parâmetros são:",
+ o:["EAS, bilirrubina e VHS.","EAS, PCR e VHS.","Bilirrubina, ELISA IgM e gasometria arterial.","VHS, ELISA IgM e EAS."],c:0,
+ e:"PCR e ELISA IgM são testes específicos. Os inespecíficos que apoiam o raciocínio são EAS, bilirrubinas (direta elevada), VHS, hemograma, CPK e função renal."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Giardíase",
+ q:"Paciente com diarreia intermitente e suspeita de giardíase, no momento sem diarreia. Que método parasitológico de fezes deve ser solicitado para o diagnóstico confirmatório?",
+ o:["Método de Faust, ou centrífugo-flutuação em sulfato de zinco.","Método de Lutz, ou sedimentação espontânea.","Método de Kato-Katz.","Método de Willis, ou flutuação em solução saturada de NaCl."],c:0,
+ e:"Fezes formadas eliminam cistos, e o Faust é o método de concentração por flutuação indicado para cistos de protozoários. Kato-Katz e Willis são voltados para ovos de helmintos."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Toxoplasmose",
+ q:"O ciclo definitivo do Toxoplasma gondii, no qual ocorre o ciclo sexuado, se processa apenas em ______, que liberam ______ nas fezes. No ser humano ocorre só o ciclo assexuado, e o parasito infecta células como ______ na fase aguda.",
+ o:["felinos, oocistos, macrófagos","felinos, cistos, fibroblastos","caprinos, oocistos, macrófagos","caprinos, cistos, fibroblastos"],c:0,
+ e:"Felídeos são os únicos hospedeiros definitivos e eliminam oocistos nas fezes. No homem, hospedeiro intermediário, o taquizoíto se multiplica em todas as células nucleadas, com destaque para os macrófagos."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Poliomielite",
+ q:"A poliomielite tem como meio de transmissão:",
+ o:["Inalação ou ingestão de partículas infecciosas.","Apenas fômites contaminados.","Contágio sexual.","Picada de vetor."],c:0,
+ e:"A transmissão é fecal-oral (mais frequente) ou por gotículas de orofaringe; fômites, água e alimentos entram como via indireta."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Caxumba",
+ q:"Paciente de 16 anos com cefaleia, mal-estar, mialgia, febre baixa e intumescimento das parótidas. Assinale o resultado sorológico confirmatório de caxumba.",
+ o:["Aumento de 4 vezes na quantidade de IgG em amostras de soro pareadas.","Aumento de 1 vez na quantidade de IgG em amostras de soro pareadas.","Aumento de 1 vez na quantidade de IgM em amostras de soro pareadas.","Aumento de 4 vezes na quantidade de IgM em amostras de soro pareadas."],c:0,
+ e:"Soroconversão ou aumento de quatro vezes no título de IgG entre duas amostras pareadas confirma infecção recente — mesma lógica usada em sarampo e rubéola."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Doença de Chagas",
+ q:"Homem de 60 anos com comprometimento progressivo da função contrátil e do ritmo cardíaco, com história de moradia em casa de pau a pique em área de transmissão. Confirmado o diagnóstico, em que fase da infecção ele provavelmente se encontrava?",
+ o:["Crônica.","Aguda.","Subaguda.","Indeterminada."],c:0,
+ e:"Cardiopatia chagásica é manifestação da forma crônica cardíaca. A forma indeterminada, por definição, tem ECG, tórax, esôfago e cólon normais."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Poliomielite",
+ q:"No diagnóstico laboratorial da poliomielite, o isolamento e a identificação do vírus a partir do material clínico não são suficientes para o diagnóstico. Por quê?",
+ o:["Porque o vírus pode ser de uma estirpe vacinal.","Porque o vírus é encontrado em pequenas quantidades.","Porque o vírus é encontrado em grandes quantidades.","Porque o vírus pode ser mutante."],c:0,
+ e:"Como a VOP é de vírus vivo atenuado, é preciso RT-PCR e sequenciamento do gene VP1 para separar cepa selvagem, vacinal (PVRV) e derivada vacinal (PVDV)."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Amebíase",
+ q:"Sobre a amebíase intestinal podemos afirmar que:",
+ o:["Ocorre pela invasão da mucosa intestinal por trofozoítas de Entamoeba histolytica, produzindo necrose tecidual.","A principal ação patogênica é a obstrução da luz intestinal por congestão da mucosa.","A infecção crônica leva à perda das vilosidades do intestino delgado por inflamação seguida de fibrose.","Ocorre principalmente por fibrose em torno dos trofozoítas que chegam a vários tecidos."],c:0,
+ e:"O trofozoíto adere pela lectina Gal/GalNAc, lisa a célula por amebaporos e cisteíno-proteinases e produz a úlcera em botão de camisa, com necrose. A lesão vilositária do delgado é da giardíase."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Rotavírus e viroses entéricas",
+ q:"As principais células no combate ao rotavírus são:",
+ o:["Linfócitos TCD8+ e células NK.","Basófilos e linfócitos TCD8+.","Células NK e basófilos.","Linfócitos TCD8+ e mastócitos."],c:0,
+ e:"Como em qualquer infecção viral com replicação intracelular, a eliminação depende da citotoxicidade: NK na resposta inata e TCD8+ na adaptativa."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Hanseníase",
+ q:"O agente etiológico da hanseníase é o Mycobacterium leprae, patógeno intracelular obrigatório. Assinale a resposta correta:",
+ o:["Infecta principalmente as células de Schwann.","Infecta principalmente as células renais.","Infecta principalmente as células pulmonares.","Infecta principalmente as células epiteliais."],c:0,
+ e:"O bacilo tem predileção por macrófagos e células de Schwann, o que explica o dano neural periférico característico da doença."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Rubéola e SRC",
+ q:"A rubéola pós-natal tem como principal meio de transmissão:",
+ o:["Gotículas de secreções de naso ou orofaringe de indivíduos infectados.","Sangue de indivíduos infectados.","Secreções vaginais ou sêmen de indivíduos infectados.","Fezes contaminadas em alimentos ou água."],c:0,
+ e:"Transmissão respiratória por gotículas ou contato direto, com transmissibilidade de 7 dias antes a 7 dias depois do exantema."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Leishmaniose visceral",
+ q:"Em relação à resposta imune na leishmaniose visceral americana, é correto afirmar:",
+ o:["Indivíduos sintomáticos apresentam resposta mediada por Th2, com IL-4 e IL-10, além de intradermorreação negativa, sugerindo resposta ineficaz.","Indivíduos assintomáticos apresentam resposta mediada por Th2, com IL-4 e IL-10, e intradermorreação negativa, sugerindo resposta ineficaz.","Indivíduos assintomáticos apresentam resposta Th17, com IL-17 e IFN-γ, e intradermorreação positiva, sugerindo resposta ineficaz.","Indivíduos sintomáticos apresentam resposta Th1, com TGF-β e IL-22, e intradermorreação positiva, sugerindo resposta eficaz."],c:0,
+ e:"Na LV ativa há imunossupressão específica: perfil Th2, IDRM negativa e doença progressiva. A IDRM positiva aparece depois da cura, e os assintomáticos são justamente os que respondem."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Malária",
+ q:"A malária causada pelo Plasmodium vivax é dita benigna porque:",
+ o:["Esta espécie não desenvolve os quadros de complicação decorrentes da citoaderência.","Esta espécie não consegue fazer o ciclo eritrocítico, somente o hepático.","Desenvolve no indivíduo proteção frente às outras espécies.","Os merócitos, quando formados, conferem proteção ao indivíduo."],c:0,
+ e:"A citoaderência dependente de PfEMP-1 e knobs é do falciparum e explica a malária grave. O vivax invade só reticulócitos, tem parasitemia limitada e não sequestra, embora rompa baço com mais frequência."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Rotavírus e viroses entéricas",
+ q:"O adenovírus possui várias proteínas estruturais e não estruturais, sendo a proteína penton:",
+ o:["Citotóxica.","Nefrotóxica.","Hepatotóxica.","Neurotóxica."],c:0,
+ e:"A base do penton do adenovírus tem ação citotóxica sobre a célula hospedeira, contribuindo para o efeito citopático."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Sarampo",
+ q:"Na patogenia do sarampo ocorrem duas viremias. Assinale a alternativa correta:",
+ o:["A leucopenia que ocorre na doença acontece após a viremia secundária.","A leucopenia que ocorre na doença acontece após a viremia primária.","A leucocitose que ocorre na doença acontece após a viremia primária.","A leucocitose que ocorre na doença acontece após a viremia secundária."],c:0,
+ e:"A viremia secundária dissemina o vírus para pele, mucosas, rins, fígado e endotélio e termina com leucopenia acentuada, reflexo da infecção de linfócitos via CD150."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Tétano",
+ q:"Homem de 58 anos ferido em cerca de arame farpado, evoluindo com febre, disfagia, espasmos musculares e alterações de marcha, diagnosticado com tétano. Para que haja a enfermidade, os seguintes fatores devem ocorrer:",
+ o:["Os bacilos devem ser toxigênicos e estar em número suficiente para promover sintomas.","Os bacilos não devem ser toxigênicos e o foco deve ter, obrigatoriamente, baixo potencial de oxirredução.","Os bacilos devem ser toxigênicos e o foco deve ter, obrigatoriamente, alto potencial de oxirredução.","Os bacilos não devem ser toxigênicos e devem estar em número suficiente para promover sintomas."],c:0,
+ e:"A doença depende de bacilos toxigênicos em quantidade suficiente. O foco precisa de baixo potencial de oxirredução (anaerobiose), o que torna a alternativa do alto potencial errada."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Hepatites virais",
+ q:"Profissional de saúde fere-se com agulha de paciente HBsAg positivo; sorologias de HIV negativas em ambos. Assinale a alternativa correta:",
+ o:["Se o profissional estiver com a vacina para hepatite B em dia, não há necessidade de imunização passiva (imunoglobulina para HBV).","Se o profissional não estiver com a vacina em dia, não há necessidade de imunização passiva.","Se o profissional estiver com a vacina em dia, há necessidade de imunização passiva.","Se o profissional não estiver com a vacina em dia, não há necessidade de imunização ativa."],c:0,
+ e:"Profissional adequadamente vacinado e respondedor já tem anti-HBs protetor, dispensando a IGHAHB. Quem não é vacinado ou não respondeu recebe imunoglobulina mais vacina."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Leishmaniose tegumentar",
+ q:"Sobre a forma cutânea localizada da leishmaniose tegumentar americana, assinale a alternativa correta:",
+ o:["Caracteriza-se por pápula eritematosa que evolui para úlcera indolor no local da picada do vetor, com bordos elevados e fundo granuloso.","Caracteriza-se por manchas lisas, planas, acastanhadas e assimétricas que evoluem com petéquias e prurido.","Caracteriza-se por lesões polimórficas ulceradas por todo o corpo, pois o parasita se encontra dentro das hemácias.","Caracteriza-se por edema inflamatório bipalpebral, conhecido como sinal de Romaña."],c:0,
+ e:"A úlcera da LT é indolor, arredondada, de bordas elevadas 'em moldura' e fundo granuloso — dor sugere infecção secundária. O sinal de Romaña é da doença de Chagas."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Leishmaniose tegumentar",
+ q:"Com base no ciclo evolutivo das leishmânias, as ______ são formas extracelulares encontradas no hospedeiro invertebrado, enquanto as ______ constituem as formas intracelulares, encontradas principalmente no interior de ______ do hospedeiro vertebrado.",
+ o:["promastigotas, amastigotas, macrófagos","amastigotas, promastigotas, macrófagos","amastigotas, promastigotas, hemácias","promastigotas, amastigotas, hemácias"],c:0,
+ e:"Promastigota é a forma flagelada extracelular do flebotomíneo; amastigota é a forma intracelular obrigatória do macrófago no vertebrado."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Rotavírus e viroses entéricas",
+ q:"Criança de 3 anos com fezes líquidas e vômitos, com rotavirose confirmada. A patogenia envolve três mecanismos. Sobre eles, assinale a resposta correta:",
+ o:["Osmótico: perda de lactase e acúmulo de lactose no lúmen intestinal, com consequente saída de água das células.","Secretor: perda de lactase e acúmulo de lactose no lúmen intestinal, com saída de água das células.","Neuronal: ligação da NSP4, com aumento do cálcio intracelular e aumento da secreção de água e cloreto.","Neuronal: perda das dissacaridases e diminuição da lactose no lúmen, com entrada de água nas células."],c:0,
+ e:"Os três mecanismos são osmótico (perda de dissacaridases e lactose retida no lúmen), secretor (NSP4 aumentando cálcio e secreção de água e cloreto) e neuronal (estímulo do sistema nervoso entérico)."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Rotavírus e viroses entéricas",
+ q:"Os adenovírus são agentes etiológicos de várias doenças, inclusive gastrointestinais. São vírus de genoma DNA, icosaédricos e não envelopados. Assinale a alternativa correta:",
+ o:["Sofrem menos variações genéticas do que os vírus RNA.","Sofrem mais variações genéticas do que os vírus RNA.","Sofrem variações genéticas de forma semelhante aos vírus RNA.","Não sofrem nenhum tipo de variação genética."],c:0,
+ e:"Vírus DNA replicam com polimerases que revisam o erro, então variam menos que vírus RNA — os quais acumulam mutações e formam quasispécies, como o HCV."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Malária",
+ q:"Sobre a malária, podemos afirmar que:",
+ o:["Na infecção por Plasmodium falciparum o fim do ciclo esquizogônico, que coincide com os picos febris, ocorre a cada 48 horas.","Na infecção por Plasmodium falciparum o fim do ciclo esquizogônico ocorre a cada 24 horas.","Na infecção por Plasmodium vivax o fim do ciclo esquizogônico ocorre a cada 36 horas.","Na infecção por Plasmodium vivax o fim do ciclo esquizogônico ocorre a cada 72 horas."],c:0,
+ e:"A esquizogonia eritrocitária de falciparum e vivax dura 48 horas; a ruptura sincrônica das hemácias é o paroxismo febril. O ciclo de 72 horas é do P. malariae."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Leptospirose",
+ q:"Sobre a patogenia da leptospirose, é correto afirmar:",
+ o:["A fase de leptospiremia dura até 7 dias, com o microrganismo encontrado no sangue periférico.","A fase de leptospiremia dura até 14 dias, com o microrganismo encontrado nos órgãos e tecidos.","A fase imune caracteriza-se pelo desaparecimento das bactérias no sangue e o desaparecimento de anticorpos.","A fase imune caracteriza-se pelo aparecimento das bactérias no sangue periférico e surgimento de anticorpos."],c:0,
+ e:"Fase leptospirêmica: primeira semana, bactéria no sangue e sorologia ainda negativa. Fase imune: a partir da segunda semana, anticorpos presentes e leptospiras eliminadas na urina."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Poliomielite",
+ q:"A poliomielite é doença infecciosa aguda que, na forma mais grave, afeta o sistema nervoso central. Assinale a alternativa correta sobre os agentes desta doença:",
+ o:["Causam quadros extraintestinais e são muito resistentes ao meio ambiente.","Causam somente quadros intestinais e são muito resistentes ao meio ambiente.","Causam somente quadros intestinais e são muito sensíveis ao meio ambiente.","Causam quadros extraintestinais e são muito sensíveis ao meio ambiente."],c:0,
+ e:"Picornavírus sem envelope são resistentes no ambiente, o que sustenta a via fecal-oral. E o quadro vai muito além do intestino: meningite asséptica e paralisia flácida aguda."},
+
+{f:"antiga",p:"PA3 2021 · T123",t:"Leishmaniose tegumentar",
+ q:"Em relação à patogenia da leishmaniose tegumentar americana, é correto afirmar:",
+ o:["A forma mucosa, por L. braziliensis, cursa com resposta celular exacerbada e escassez de parasitas, enquanto a forma difusa, por L. amazonensis, tem ausência de resposta celular e grande quantidade de parasitas.","A forma mucosa, por L. braziliensis, cursa com resposta celular escassa e aumento de parasitas, enquanto a difusa, por L. amazonensis, tem exacerbação da resposta celular.","A forma mucosa, por L. amazonensis, cursa com resposta celular escassa e aumento de parasitas, enquanto a difusa, por L. braziliensis, tem exacerbação da resposta celular.","A forma mucosa, por L. amazonensis, cursa com resposta celular exacerbada, enquanto a difusa, por L. braziliensis, tem ausência de resposta celular."],c:0,
+ e:"Th1 exacerbado destrói tecido com poucos parasitos (mucosa, por L. braziliensis); anergia/Th2 permite macrófagos repletos de amastigotas com IDRM negativa (difusa, por L. amazonensis)."},
+
+/* ---- Prova antiga em formato Moodle (banco sem numeração contínua) ---- */
+{f:"antiga",p:"Prova antiga · Moodle",t:"Leptospirose",
+ q:"Homem de 27 anos, com mialgia há 5 dias após o trabalho, evoluindo com cefaleia, náuseas, dor abdominal e febre; recebeu diagnóstico de leptospirose. Assinale a alternativa com um fator de virulência do microrganismo e sua função correta:",
+ o:["Adesinas: ligam-se a proteínas da matriz extracelular.","Exotoxina NSP4: aumenta o cálcio intracelular.","Tetanospasmina: cardiotóxica e hemolítica.","Verotoxina: para a síntese proteica celular."],c:0,
+ e:"A Leptospira usa motilidade, adesinas e proteínas Lig, colagenases, LPS atípico e a fração glicolipoproteica que inibe a Na/K-ATPase. NSP4 é do rotavírus e a verotoxina é de E. coli."},
+
+{f:"antiga",p:"Prova antiga · Moodle",t:"Rotavírus e viroses entéricas",
+ q:"Uma das características da patogênese dos norovírus é:",
+ o:["Diminuição da velocidade de esvaziamento gástrico, possível motivo das náuseas e dos vômitos.","Aumento da velocidade de esvaziamento gástrico, possível motivo das náuseas e dos vômitos.","Não causam náuseas e vômitos.","Não há alteração do esvaziamento gástrico."],c:0,
+ e:"O norovírus retarda o esvaziamento gástrico, o que ajuda a explicar por que o vômito domina o quadro, muitas vezes mais que a diarreia."},
+
+{f:"antiga",p:"Prova antiga · Moodle",t:"Leishmaniose tegumentar",
+ q:"Assinale a alternativa que corresponde aos melhores métodos para o diagnóstico da leishmaniose tegumentar americana:",
+ o:["Imprint, histopatologia e cultivo, para detecção de amastigotas e promastigotas, respectivamente.","Imprint, histopatologia e cultivo, para detecção de promastigotas e amastigotas, respectivamente.","Punção de medula óssea, baço ou fígado e cultivo, para detecção de amastigotas e promastigotas, respectivamente.","Punção de medula óssea, baço ou fígado e cultivo, para detecção de promastigotas e amastigotas, respectivamente."],c:0,
+ e:"No tecido (imprint e histopatologia) encontram-se amastigotas; no cultivo em meio NNN o parasito se transforma em promastigota. Punção de medula e baço é o caminho da forma visceral."},
+
+{f:"antiga",p:"Prova antiga · Moodle",t:"Toxoplasmose",
+ q:"Quais as principais formas de transmissão envolvidas na toxoplasmose adquirida após o nascimento?",
+ o:["Legumes crus contaminados com fezes de gato contendo oocistos e carne crua ou mal cozida contendo cistos de Toxoplasma gondii.","Legumes cozidos contendo cistos e carne crua contaminada com fezes de gato contendo cistos.","Legumes crus contaminados com fezes de gato contendo cistos e carne crua contendo oocistos.","Legumes cozidos contendo oocistos e carne cozida contaminada com fezes de gato contendo cistos."],c:0,
+ e:"É preciso casar forma com fonte: oocisto vem do solo, da água e dos vegetais contaminados por fezes de felinos; cisto com bradizoítos vem da carne crua ou malpassada."},
+
+{f:"antiga",p:"Prova antiga · Moodle",t:"Doença de Chagas",
+ q:"Baseado no ciclo evolutivo, assinale a alternativa que indica corretamente as formas evolutivas de Trypanosoma cruzi observadas no hospedeiro vertebrado:",
+ o:["Amastigotas e tripomastigotas sanguíneos.","Epimastigotas e tripomastigotas sanguíneos.","Amastigotas e epimastigotas.","Tripomastigotas metacíclicos e epimastigotas."],c:0,
+ e:"No vertebrado: amastigota (replicativa intracelular) e tripomastigota sanguícola (disseminação). Epimastigota e tripomastigota metacíclico são formas do triatomíneo."},
+
+{f:"antiga",p:"Prova antiga · Moodle",t:"Rotavírus e viroses entéricas",
+ q:"Em relação à patogenia do rotavírus, como age a proteína NSP4 no interior da célula acometida?",
+ o:["Promove o aumento do cálcio intracelular.","Promove o aumento do potássio intracelular.","Promove o aumento do cloreto intracelular.","Promove o aumento de sódio intracelular."],c:0,
+ e:"A NSP4 é a enterotoxina viral: desestabiliza a membrana do enterócito e eleva o cálcio intracelular, disparando a secreção de água e cloreto para a luz."},
+
+{f:"antiga",p:"Prova antiga · Moodle",t:"Leishmaniose visceral",
+ q:"São os órgãos mais comumente atingidos pela leishmaniose visceral americana:",
+ o:["Baço, medula óssea e fígado.","Coração, cérebro e fígado.","Coração, baço e medula óssea.","Baço, cérebro e medula óssea."],c:0,
+ e:"O parasitismo é dos macrófagos do sistema fagocítico mononuclear: baço, fígado, medula óssea e linfonodos — daí hepatoesplenomegalia e pancitopenia."},
+
+{f:"antiga",p:"Prova antiga · Moodle",t:"Amebíase",
+ q:"Se um paciente com suspeita de amebíase intestinal apresentasse diarreia no momento da coleta, qual exame parasitológico de fezes deveria ser solicitado?",
+ o:["Método direto (esfregaço de fezes) com coloração por hematoxilina férrica.","Método de Faust com coloração por hematoxilina e eosina.","Método de Kato-Katz com coloração por verde malaquita.","Método de Willis com coloração por lugol."],c:0,
+ e:"Nas fezes diarreicas procura-se o trofozoíto móvel e hematófago, que é frágil: exame direto e rápido, com hematoxilina férrica para ver o núcleo e separar das amebas comensais."},
+
+{f:"antiga",p:"Prova antiga · Moodle",t:"Toxoplasmose",
+ q:"Adulto jovem com dor e visão borrada no olho direito; o exame identificou lesões antigas com sinais de reativação, compatíveis com toxoplasmose ocular. Sobre a reativação de retinocoroidite em adultos jovens podemos dizer que:",
+ o:["É normalmente reativação de uma infecção congênita não diagnosticada e pode ser grave, com perda parcial da visão.","É resultado de infecção aguda que cursou com reativações frequentes, facilmente controlada, sem risco de perda da visão.","É reativação de infecção congênita não diagnosticada, mas facilmente controlada, sem risco de perda da visão.","É resultado de infecção aguda recente e, se não corrigida imediatamente, pode ser grave com perda da visão."],c:0,
+ e:"A retinocoroidite é a sequela tardia mais frequente da toxoplasmose congênita: cistos na retina reativam anos depois e podem comprometer a visão."},
+
+{f:"antiga",p:"Prova antiga · Moodle",t:"Giardíase",
+ q:"A ação patogênica da Giardia intestinalis no organismo humano é desenvolvida pelo:",
+ o:["Trofozoíta.","Cisto.","Oocisto.","Ovo."],c:0,
+ e:"O trofozoíto adere ao duodeno pelo disco ventral e produz a lesão. O cisto é apenas a forma infectante e de resistência."},
+
+{f:"antiga",p:"Prova antiga · Moodle",t:"Doença de Chagas",
+ q:"Assinale a alternativa que indica corretamente o método de diagnóstico mais apropriado para a confirmação da doença de Chagas em pacientes na fase aguda:",
+ o:["Esfregaço sanguíneo.","Sorologia.","Exames de imagem.","Aspirado de medula óssea."],c:0,
+ e:"Na fase aguda a parasitemia é alta: o diagnóstico é parasitológico direto (exame a fresco, esfregaço, gota espessa, Strout). A sorologia fica para a fase crônica."},
+
+{f:"antiga",p:"Prova antiga · Moodle",t:"Citomegalovírus",
+ q:"Durante a infecção primária por citomegalovírus, a transmissão ocorre por:",
+ o:["Transfusão sanguínea e transplante de órgãos.","Fezes e urina.","Transfusão sanguínea e fezes.","Trato respiratório superior e fezes."],c:0,
+ e:"O CMV é transmitido por contato com fluidos com células infectadas, com destaque para transfusão e transplante — vias clássicas cobradas em prova, além de saliva, urina, sexual e vertical."},
+
+{f:"antiga",p:"Prova antiga · Moodle",t:"Citomegalovírus",
+ q:"O diagnóstico diferencial da citomegalovirose precisa ser feito com:",
+ o:["Epstein-Barr, HIV e vírus das hepatites.","HIV, Epstein-Barr e hanseníase.","Vírus das hepatites, hanseníase e Epstein-Barr.","Hanseníase, toxoplasmose e HIV."],c:0,
+ e:"A síndrome mononucleose-símile com hepatite leve aproxima CMV, EBV, HIV agudo e hepatites virais."},
+
+{f:"antiga",p:"Prova antiga · Moodle",t:"Tétano",
+ q:"Normalmente a infecção causada por Clostridium tetani prevalece em países menos desenvolvidos por razões como:",
+ o:["Maior exposição e menores cuidados higiênicos com ferimentos.","Maior sistema de vacinação e menor exposição.","Maior exposição e maiores cuidados higiênicos com ferimentos.","Maior sistema de vacinação e menores cuidados higiênicos com ferimentos."],c:0,
+ e:"Cobertura vacinal baixa, exposição ocupacional ao solo e má higiene dos ferimentos explicam a distribuição da doença."},
+
+{f:"antiga",p:"Prova antiga · Moodle",t:"Leishmaniose tegumentar",
+ q:"Homem de 57 anos, trabalhador rural do Sul da Bahia, com múltiplas lesões papulares e nodulares formando placas infiltradas e disseminadas; intradermorreação de Montenegro negativa. O médico poderia pensar em:",
+ o:["Leishmaniose cutânea difusa, que cursa com baixa produção de IFN-γ e ausência de proliferação linfocitária, além de aumento de IL-10.","Leishmaniose cutânea difusa, que cursa com alta produção de IFN-γ e proliferação linfocitária, além de diminuição de IL-10.","Leishmaniose mucosa, que cursa com baixa produção de IFN-γ e ausência de proliferação linfocitária, além de aumento de IL-10.","Leishmaniose mucosa, que cursa com alta produção de IFN-γ e proliferação linfocitária, além de diminuição de IL-10."],c:0,
+ e:"Lesões nodulares disseminadas com IDRM negativa é o retrato da forma difusa (L. amazonensis): anergia celular, IL-10 alta, macrófagos repletos de parasitos e má resposta terapêutica."},
+
+{f:"antiga",p:"Prova antiga · Moodle",t:"Poliomielite",
+ q:"Para a confirmação da infecção recente por poliovírus, é necessária a comprovação:",
+ o:["Da conversão sorológica em duas amostras de soro ou a evidenciação de IgM em uma única amostra.","Da conversão sorológica em uma única amostra de soro ou a evidenciação de IgM em duas amostras.","Da conversão sorológica em uma única amostra ou a evidenciação de IgG em duas amostras.","Da conversão sorológica em duas amostras ou a evidenciação de IgG em uma única amostra."],c:0,
+ e:"IgG exige amostras pareadas para demonstrar soroconversão ou aumento de título; IgM, por marcar resposta recente, tem valor em amostra única."},
+
+{f:"antiga",p:"Prova antiga · Moodle",t:"Rotavírus e viroses entéricas",
+ q:"Na rotavirose, o mecanismo em que NSP4, VP4 e NSP1 aumentam citocinas (prostaglandina, óxido nítrico) por enterócitos infectados ou não, com despolarização de neurônios e desestabilização da membrana do enterócito, é o:",
+ o:["Mecanismo neuronal.","Mecanismo osmótico.","Mecanismo secretor.","Mecanismo neoplásico."],c:0,
+ e:"O mecanismo neuronal envolve o sistema nervoso entérico e explica por que enterócitos não infectados também secretam — é o que amplifica a diarreia."},
+
+{f:"antiga",p:"Prova antiga · Moodle",t:"Hepatites virais",
+ q:"Sobre a epidemiologia da hepatite A, por que nos países desenvolvidos os adultos são mais suscetíveis à doença?",
+ o:["Porque estes países possuem saneamento básico e, assim, as crianças não têm contato com a doença, tornando-se adultos suscetíveis.","Porque estes países possuem saneamento básico e as crianças já nascem resistentes à doença.","Porque estes países possuem saneamento básico e, assim, as crianças têm contato com a doença.","Porque estes países possuem saneamento básico e tratam as crianças, que se tornam adultos suscetíveis."],c:0,
+ e:"Sem exposição na infância — quando a infecção é quase sempre anictérica — a população chega adulta suscetível, e no adulto 70 a 80% dos casos são ictéricos."},
+
+{f:"antiga",p:"Prova antiga · Moodle",t:"Giardíase",
+ q:"Na giardíase, a coleta de uma amostra seria suficiente para confirmar o diagnóstico?",
+ o:["Não, porque a Giardia libera pequenas quantidades de cistos de forma intermitente nas fezes não diarreicas, dificultando o encontro dos parasitas.","Não, porque a Giardia libera grandes quantidades constantes de cistos nas fezes, dificultando o encontro dos parasitas.","Sim, porque a Giardia libera grandes quantidades de cistos nas fezes não diarreicas.","Sim, porque a Giardia libera quantidades constantes de cistos nas fezes diarreicas e não diarreicas."],c:0,
+ e:"A eliminação é intermitente, com hiatos de 7 a 10 dias: por isso três amostras, uma a cada três dias, para reduzir falso-negativo."},
+
+{f:"antiga",p:"Prova antiga · Moodle",t:"Hanseníase",
+ q:"A resposta imune na hanseníase relaciona-se ao controle da doença pelo paciente. Assinale a resposta correta:",
+ o:["A resposta TH1 controla a doença e o paciente tem a classificação de paucibacilar.","A resposta TH2 controla a doença e o paciente tem a classificação de multibacilar.","A resposta TH2 não controla a doença e o paciente tem a classificação de paucibacilar.","A resposta TH1 não controla a doença e o paciente tem a classificação de multibacilar."],c:0,
+ e:"Th1 ativa macrófagos e contém o bacilo: polo tuberculoide, paucibacilar, baciloscopia negativa. Sem imunidade celular específica, vai para o polo virchowiano, multibacilar."},
+
+{f:"antiga",p:"Prova antiga · Moodle",t:"Malária",
+ q:"Sobre a malária durante o período gestacional, podemos afirmar que:",
+ o:["A anemia intensa da mãe pode levar a hipóxia e sofrimento fetal.","A transmissão congênita é frequente.","A placenta funciona como barreira, impedindo qualquer dano ao feto.","Pode levar ao desenvolvimento de lesões hepáticas no feto."],c:0,
+ e:"O dano fetal vem sobretudo da anemia materna e do sequestro placentário (citoaderência à condroitina sulfato A), com hipóxia, baixo peso e prematuridade. Transmissão congênita é rara."},
+
+{f:"antiga",p:"Prova antiga · Moodle",t:"Poliomielite",
+ q:"A principal vantagem da vacina inativada da poliomielite (VIP) é:",
+ o:["A garantia de uma imunidade humoral satisfatória.","Ser mais facilmente administrada.","Espalhar o vírus vacinal para outros indivíduos.","O desenvolvimento de imunidade semelhante à da infecção natural."],c:0,
+ e:"A VIP induz boa resposta humoral sem risco de poliomielite associada à vacina; quem dá imunidade intestinal e interrompe circulação é a VOP, que porém origina os derivados vacinais."},
+
+/* ---- Discursivas da 3ª Prova Teórica de 2011, adaptadas para múltipla escolha ---- */
+{f:"antiga",p:"Prova teórica 2011 · adaptada",t:"Malária",
+ q:"Paciente tratado e clinicamente curado de malária há um ano, sem morar em área endêmica, apresenta nova crise. A explicação e o parasito envolvidos são:",
+ o:["Recaída a partir de hipnozoítas hepáticos de Plasmodium vivax.","Recrudescência por formas eritrocitárias residuais de Plasmodium falciparum.","Reinfecção por Plasmodium malariae transmitida por transfusão.","Persistência de gametócitos circulantes de Plasmodium falciparum."],c:0,
+ e:"O hipnozoíto é forma latente no hepatócito, existente apenas em vivax e ovale, e responde pelas recaídas meses após a cura clínica, mesmo fora de área endêmica."},
+
+{f:"antiga",p:"Prova teórica 2011 · adaptada",t:"Rotavírus e viroses entéricas",
+ q:"Sobre a função da NSP4 na diarreia por rotavírus, é correto afirmar que ela:",
+ o:["É uma enterotoxina codificada pelo vírus e produzida pela célula parasitada, que promove lise celular na célula infectada e nas vizinhas, reduzindo dissacaridases e acumulando lactose no intestino.","É uma proteína do capsídeo que bloqueia a absorção de sódio pelo enterócito, sem efeito sobre as células vizinhas.","É uma proteína estrutural responsável apenas pela adesão do vírus ao enterócito maduro.","É uma toxina bacteriana associada, que age exclusivamente por mecanismo osmótico."],c:0,
+ e:"A NSP4 é a primeira enterotoxina viral descrita: age dentro e fora da célula infectada, reduz a atividade das dissacaridases e produz diarreia osmótica, além do componente secretor."},
+
+{f:"antiga",p:"Prova teórica 2011 · adaptada",t:"Leptospirose",
+ q:"Em relação à fisiopatogenia da leptospirose, o quadro hemorrágico do paciente decorre principalmente de:",
+ o:["Injúria ao endotélio vascular, com diminuição de fatores de coagulação e possibilidade de coagulação intravascular disseminada.","Produção de uma exotoxina hemolítica específica dos sorovares graves.","Consumo de plaquetas por imunocomplexos circulantes, sem lesão endotelial.","Invasão direta da medula óssea, com falência da produção de plaquetas."],c:0,
+ e:"A lesão-chave é do endotélio capilar, que explica hemorragias em vários órgãos, inclusive a forma pulmonar grave com hemorragia alveolar."},
+
+{f:"antiga",p:"Prova teórica 2011 · adaptada",t:"Tétano",
+ q:"Sobre o mecanismo de ação da toxina responsável pela hipertonia e pelos espasmos do tétano:",
+ o:["A tetanospasmina liga-se à membrana pré-sináptica de interneurônios inibitórios e bloqueia a liberação de glicina e GABA, deixando os neurônios motores permanentemente estimulados.","A tetanospasmina bloqueia a liberação de acetilcolina na placa motora, causando paralisia flácida.","A tetanolisina impede a recaptação de glicina, provocando espasmos por excesso de inibição.","A toxina destrói os neurônios motores do corno anterior, causando paralisia assimétrica."],c:0,
+ e:"A tetanospasmina chega ao SNC por transporte axonal retrógrado e bloqueia a liberação de glicina e GABA nos interneurônios de Renshaw. O bloqueio da acetilcolina com paralisia flácida é a toxina botulínica."},
+
+{f:"antiga",p:"Prova teórica 2011 · adaptada",t:"Sarampo",
+ q:"Paciente idosa que teve contato com o H1N1 da gripe espanhola em 1918 morre por Influenza A (H1N1) atual, apesar da relação antigênica entre os vírus. O fenômeno que explica a ausência de anticorpos neutralizantes eficazes é:",
+ o:["Drift antigênico — mutações pontuais acumuladas nas glicoproteínas de superfície.","Shift antigênico — rearranjo de segmentos genômicos entre vírus de espécies diferentes.","Tolerância imunológica adquirida na primeira exposição.","Reversão da virulência de uma cepa vacinal."],c:0,
+ e:"Drift é a mudança gradual por mutações pontuais em hemaglutinina e neuraminidase, que escapa dos anticorpos prévios. Shift é a troca de segmentos, associada a pandemias."},
+
+{f:"antiga",p:"Prova teórica 2011 · adaptada",t:"Hanseníase",
+ q:"Sobre a classificação da hanseníase pela baciloscopia de linfa cutânea e a patogenia da forma mais grave:",
+ o:["Baciloscopia positiva classifica o paciente como multibacilar e a forma grave decorre de resposta Th2, com resposta imune ineficaz e comprometimento da ativação de macrófagos.","Baciloscopia positiva classifica como paucibacilar e a forma grave decorre de resposta Th1 exacerbada.","Baciloscopia negativa classifica como multibacilar e a forma grave decorre de ativação exagerada de macrófagos.","Baciloscopia positiva classifica como multibacilar e a forma grave decorre de resposta Th1, com granulomas bem formados."],c:0,
+ e:"Baciloscopia positiva define multibacilar. No polo virchowiano falta imunidade celular específica (perfil Th2), os macrófagos não são ativados e o bacilo se multiplica livremente."},
+
+{f:"antiga",p:"Prova teórica 2011 · adaptada",t:"Leishmaniose visceral",
+ q:"Paciente vindo do interior do Nordeste com hepatoesplenomegalia, emagrecimento acentuado e anemia, confirmado leishmaniose visceral americana. A ação patogênica responsável pelo quadro é:",
+ o:["Parasitismo dos macrófagos do sistema fagocítico mononuclear, com hiperplasia do SFM, hepatoesplenomegalia e pancitopenia por hiperesplenismo e comprometimento medular.","Parasitismo direto das hemácias, com hemólise intravascular maciça.","Obstrução dos sinusoides hepáticos por promastigotas circulantes.","Destruição dos plexos nervosos viscerais pelo parasito, com megaórgãos."],c:0,
+ e:"A amastigota parasita macrófagos de baço, fígado, medula e linfonodos: hiperplasia do SFM gera hepatoesplenomegalia volumosa, e hiperesplenismo mais infiltração medular geram pancitopenia."},
+
+{f:"antiga",p:"Prova teórica 2011 · adaptada",t:"Doença de Chagas",
+ q:"Por que os métodos parasitológicos indicados no diagnóstico laboratorial da doença de Chagas diferem entre a fase aguda e a crônica?",
+ o:["Porque na fase aguda a parasitemia é alta, permitindo exame direto ou de concentração, enquanto na crônica ela é baixa e intermitente, exigindo sorologia.","Porque na fase aguda o parasito só existe nos tecidos, e na crônica ele volta ao sangue periférico.","Porque na fase aguda só há anticorpos IgG, e na crônica surgem os IgM.","Porque na fase aguda o parasito circula como amastigota e na crônica como epimastigota."],c:0,
+ e:"Fase aguda: exame a fresco, esfregaço, gota espessa, Strout, micro-hematócrito. Fase crônica: dois testes sorológicos de princípios distintos, com hemocultura e xenodiagnóstico só em casos inconclusivos."},
+
+/* ==================================================================
+   BLOCO 2 — QUESTÕES INÉDITAS
+   Escritas a partir da Revisão Relâmpago · Imunoparasitologia 2026
+   ================================================================== */
+
+/* --- Amebíase --- */
+{f:"inedita",p:"Inédita · revisão 2026",t:"Amebíase",
+ q:"Um EPF de rotina identifica cistos tetranucleados morfologicamente compatíveis com Entamoeba histolytica em paciente assintomático. Qual conduta é necessária para afirmar que se trata da espécie patogênica?",
+ o:["Pesquisa de antígeno fecal anti-Gal/GalNAc ou PCR.","Repetir o EPF com coloração por hematoxilina férrica.","Solicitar sorologia ELISA para amebíase.","Realizar método de Faust em três amostras seriadas."],c:0,
+ e:"E. dispar e E. moshkovskii são morfologicamente idênticas e não invadem. Só o antígeno fecal Gal/GalNAc e a PCR separam as espécies; a hematoxilina férrica apenas distingue das amebas comensais."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Amebíase",
+ q:"Sobre a estrutura da lesão intestinal da amebíase invasiva, é correto afirmar que a úlcera 'em botão de camisa' tem esse nome porque:",
+ o:["Tem boca estreita na mucosa e base larga na submucosa, resultado da lise tecidual em profundidade.","Tem boca larga e base estreita, típica de processo inflamatório superficial.","É circundada por halo de fibrose que lembra a costura de um botão.","Corresponde a nódulos elevados que se projetam para a luz intestinal."],c:0,
+ e:"O trofozoíto atravessa a mucosa e se espalha lateralmente na submucosa, produzindo uma lesão com orifício pequeno e escavação ampla — o clássico botão de camisa."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Amebíase",
+ q:"Um paciente com abscesso hepático amebiano tem exame parasitológico de fezes repetidamente negativo. Qual método tem melhor rendimento nessa situação?",
+ o:["ELISA (imunodiagnóstico), útil justamente quando o EPF é negativo.","Método de Faust, seriando três amostras.","Exame direto a fresco em busca de trofozoíto hematófago.","Retossigmoidoscopia com biópsia da borda da úlcera."],c:0,
+ e:"No abscesso hepático o parasito já não está no lúmen intestinal e o EPF costuma ser negativo; a sorologia por ELISA é o melhor imunodiagnóstico nesse cenário."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Amebíase",
+ q:"Do ponto de vista da transmissão da amebíase, quem representa a principal fonte de infecção para a comunidade?",
+ o:["O portador assintomático, porque elimina cistos infectantes em fezes formadas.","O paciente com disenteria aguda, porque elimina grande quantidade de trofozoítos.","O paciente com abscesso hepático, por eliminação hematogênica do parasito.","O paciente com colite fulminante, por eliminar cistos e trofozoítos simultaneamente."],c:0,
+ e:"Fezes diarreicas eliminam trofozoítos, frágeis e não infectantes. Quem sustenta a cadeia é o assintomático, que elimina cistos resistentes."},
+
+/* --- Giardíase --- */
+{f:"inedita",p:"Inédita · revisão 2026",t:"Giardíase",
+ q:"A diarreia com esteatorreia da giardíase é explicada principalmente por:",
+ o:["Barreira mecânica pelos trofozoítos, atrofia vilositária parcial, deficiência de dissacaridases e desconjugação de sais biliares.","Invasão da mucosa duodenal com necrose e resposta inflamatória intensa.","Produção de enterotoxina que eleva o AMP cíclico do enterócito.","Obstrução linfática do delgado por trofozoítos, com linfangiectasia."],c:0,
+ e:"A Giardia não é invasiva: o dano vem do tapete de trofozoítos aderidos, da lesão de microvilosidades com queda de lactase e da desconjugação de sais biliares, que prejudica a absorção de gorduras."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Giardíase",
+ q:"Paciente com hipogamaglobulinemia apresenta giardíase arrastada e de difícil controle. Qual mecanismo imunológico explica melhor essa gravidade?",
+ o:["A defesa central contra a Giardia é a IgA secretora da mucosa.","A eliminação depende de linfócitos TCD8+ citotóxicos.","A proteção depende da opsonização por C3b e fagocitose por neutrófilos.","A resposta protetora é do tipo Th2 com eosinofilia."],c:0,
+ e:"A IgA secretora impede a adesão do trofozoíto ao epitélio. Agamaglobulinemia, hipogamaglobulinemia e AIDS cursam com quadros graves e prolongados."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Giardíase",
+ q:"Surtos de giardíase em piscinas tratadas com cloro são explicados por:",
+ o:["O cisto de Giardia resiste à cloração e à radiação UV, sendo destruído apenas por água acima de 60 °C.","O trofozoíto sobrevive na água clorada por até 48 horas.","A dose infectante ser altíssima, exigindo grande contaminação da água.","O cloro converter o cisto em oocisto, forma mais resistente."],c:0,
+ e:"A resistência do cisto à cloração e ao UV, somada à dose infectante de 10 cistos ou menos, explica os surtos hídricos e em piscinas."},
+
+/* --- Criptosporidíase --- */
+{f:"inedita",p:"Inédita · revisão 2026",t:"Criptosporidíase",
+ q:"Paciente com AIDS e diarreia crônica volumosa tem EPF de rotina negativo. Por que a criptosporidíase pode ter passado despercebida?",
+ o:["Porque o oocisto não é detectado no EPF de rotina: é preciso pedir pesquisa dirigida com coloração, como safranina modificada a quente ou Ziehl-Neelsen.","Porque o parasito só é eliminado nas fezes formadas, e o paciente tem diarreia.","Porque o oocisto só aparece após 6 semanas de infecção.","Porque a eliminação depende de reativação, detectável apenas por sorologia."],c:0,
+ e:"O oocisto de Cryptosporidium tem 5 µm e passa despercebido no exame de rotina. O diagnóstico exige esfregaço fecal corado ou kits imunocromatográficos."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Criptosporidíase",
+ q:"Uma característica do Cryptosporidium que explica infecção prolongada mesmo em imunocompetentes é:",
+ o:["A autoinfecção por oocistos de parede delgada, que rompem na própria luz intestinal.","A formação de hipnozoítos no epitélio intestinal.","A capacidade de encistar no cólon distal e reinfectar o delgado.","A transformação em forma amastigota intracelular de longa duração."],c:0,
+ e:"Cerca de um quinto dos oocistos tem parede delgada e rompe dentro do intestino, reiniciando o ciclo sem nova ingestão. Hipnozoíto é do Plasmodium."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Criptosporidíase",
+ q:"Sobre a localização do Cryptosporidium no enterócito, é correto afirmar que ele é:",
+ o:["Intracelular, mas extracitoplasmático, dentro de um vacúolo parasitóforo na borda apical da célula.","Intracelular e livre no citoplasma, como o Trypanosoma cruzi.","Extracelular, aderido ao epitélio por um disco ventral.","Intranuclear, com replicação dependente da maquinaria da célula."],c:0,
+ e:"O vacúolo parasitóforo extracitoplasmático é a marca do Cryptosporidium. O parasito fica dentro da célula mas separado do citoplasma."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Criptosporidíase",
+ q:"Comparando o oocisto de Cryptosporidium com o de Toxoplasma gondii eliminado nas fezes do gato:",
+ o:["O de Cryptosporidium já sai esporulado e infectante, enquanto o de Toxoplasma sai imaturo e precisa de dias no ambiente.","Ambos saem imaturos e precisam de cerca de quatro dias para esporular.","O de Cryptosporidium sai imaturo e o de Toxoplasma já sai infectante.","Nenhum dos dois é infectante pela via oral; ambos dependem de um vetor."],c:0,
+ e:"Essa diferença tem consequência prática: a criptosporidíase se transmite direto de pessoa a pessoa, e na toxoplasmose trocar a caixa de areia diariamente interrompe o ciclo."},
+
+/* --- Doença de Chagas --- */
+{f:"inedita",p:"Inédita · revisão 2026",t:"Doença de Chagas",
+ q:"Sobre as formas evolutivas do Trypanosoma cruzi no triatomíneo, é correto afirmar:",
+ o:["O epimastigota é a forma replicativa do intestino médio e o tripomastigota metacíclico, infectante, é eliminado com as dejeções na ampola retal.","O amastigota se replica no intestino médio e o promastigota metacíclico é eliminado nas fezes.","O tripomastigota metacíclico se divide na ampola retal antes de ser eliminado.","O epimastigota é a forma infectante inoculada pela picada do barbeiro."],c:0,
+ e:"O metacíclico é infectante e não se divide; quem replica no vetor é o epimastigota. E a transmissão é contaminativa: a picada não transmite, a excreta sim."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Doença de Chagas",
+ q:"Surto de doença de Chagas aguda após ingestão de açaí. Sobre a prevenção da transmissão oral, é correto afirmar:",
+ o:["Refrigerar ou congelar o alimento não previne a transmissão; o parasito é inativado por cozimento acima de 45 °C, pasteurização e liofilização.","O congelamento por 24 horas inativa o parasito com segurança.","A acidificação do produto com ácido cítrico é medida suficiente.","A transmissão oral só ocorre com o alimento contaminado por urina do vetor."],c:0,
+ e:"É uma pegadinha frequente: frio não resolve. Além disso, a transmissão oral responde pela maioria dos casos agudos notificados no Brasil, concentrados na região Norte."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Doença de Chagas",
+ q:"Paciente com suspeita de doença de Chagas crônica tem um ELISA reagente. Qual a conduta correta para o diagnóstico?",
+ o:["Realizar um segundo teste sorológico de princípio metodológico distinto, como HAI ou IFI.","Confirmar com xenodiagnóstico, padrão-ouro na fase crônica.","Solicitar exame a fresco de sangue periférico para visualizar tripomastigotas.","Repetir o mesmo ELISA em nova amostra após 30 dias."],c:0,
+ e:"O diagnóstico da fase crônica exige dois testes de princípios diferentes. Hemocultura e xenodiagnóstico ficam para resultados inconclusivos ou controle de cura."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Doença de Chagas",
+ q:"O megaesôfago e o megacólon da forma digestiva crônica da doença de Chagas resultam de:",
+ o:["Destruição dos plexos de Meissner e Auerbach por inflamação crônica somada à resposta imune.","Parasitismo maciço e persistente das células musculares lisas pelo tripomastigota.","Fibrose secundária à isquemia por microangiopatia coronariana.","Ação direta de uma exotoxina liberada pelo amastigota."],c:0,
+ e:"A denervação dos plexos mioentéricos é o que produz os megaórgãos. A fibrose miocárdica com lesão do sistema de condução é o correlato da forma cardíaca."},
+
+/* --- Leishmaniose tegumentar --- */
+{f:"inedita",p:"Inédita · revisão 2026",t:"Leishmaniose tegumentar",
+ q:"Sobre a intradermorreação de Montenegro na leishmaniose tegumentar, é correto afirmar:",
+ o:["Permanece positiva após a cura, não servindo como critério de cura nem de atividade da doença.","Negativa-se logo após o tratamento eficaz, sendo útil como controle de cura.","É fortemente positiva na forma cutânea difusa, pela grande carga parasitária.","É positiva já nos primeiros dias de lesão, o que a torna útil no diagnóstico precoce."],c:0,
+ e:"A IDRM é hipersensibilidade tardia: negativa nas primeiras semanas e na forma difusa (anergia), e persiste positiva após a cura, marcando contato prévio."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Leishmaniose tegumentar",
+ q:"Os fatores LPG e gp63 da Leishmania favorecem a sobrevida intracelular porque:",
+ o:["O LPG inibe a explosão respiratória e retarda a fusão do fagolisossomo, e a gp63 cliva o complemento, permitindo entrada silenciosa via CR1/CR3.","Ambos formam poros na membrana do macrófago, permitindo escape para o citoplasma.","O LPG bloqueia a apresentação por MHC de classe I e a gp63 induz apoptose de linfócitos T.","Ambos neutralizam a IgA secretora da mucosa, impedindo a opsonização."],c:0,
+ e:"A entrada por receptores de complemento sem disparar burst oxidativo é a estratégia central da Leishmania. O escape para o citoplasma é característica do T. cruzi."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Leishmaniose tegumentar",
+ q:"Em uma área urbana com casos de leishmaniose tegumentar, um morador pergunta se deve sacrificar o cão da família. A orientação correta é:",
+ o:["Não há evidência de que cães, gatos e equídeos sejam reservatórios na LT — são hospedeiros acidentais, diferente do que ocorre na leishmaniose visceral.","Sim, o cão é o principal reservatório urbano também na LT, com indicação de eutanásia dos sororreagentes.","Sim, mas apenas se o cão apresentar lesões cutâneas ulceradas.","Não, porque a LT é transmitida de pessoa a pessoa, sem participação de animais."],c:0,
+ e:"É um contraste clássico de prova: na LV o cão doméstico é o reservatório urbano de maior importância; na LT os animais domésticos são hospedeiros acidentais."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Leishmaniose tegumentar",
+ q:"Paciente com lesão destrutiva do septo nasal, anos após úlcera cutânea cicatrizada. Sobre essa forma clínica:",
+ o:["É a forma mucosa, com Th1 exacerbado, IDRM fortemente positiva e escassos parasitos; a broncopneumonia por aspiração é a principal causa de óbito.","É a forma difusa, com anergia celular e macrófagos repletos de amastigotas.","É a forma cutânea disseminada, com centenas de lesões e IDRM negativa.","É recidiva cútis, com reativação apenas na borda da cicatriz original."],c:0,
+ e:"A forma mucosa, ligada a L. braziliensis, destrói tecido pela própria resposta imune exagerada, com poucos parasitos e IDRM fortemente positiva."},
+
+/* --- Leishmaniose visceral --- */
+{f:"inedita",p:"Inédita · revisão 2026",t:"Leishmaniose visceral",
+ q:"Paciente com febre prolongada, hepatoesplenomegalia e pancitopenia tem teste rápido rK39/DPP reagente. A conduta correta é:",
+ o:["Considerar o diagnóstico laboratorial concluído, sem necessidade de outro teste imunológico.","Confirmar obrigatoriamente com RIFI antes de iniciar o tratamento.","Solicitar punção de medula óssea, pois o teste rápido não confirma o caso.","Repetir o teste rápido em 30 dias para documentar soroconversão."],c:0,
+ e:"Pelo manual, teste rápido reagente dispensa outro teste imunológico. A RIFI é positiva a partir de 1:80, e o parasitológico segue sendo o padrão-ouro em casos duvidosos."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Leishmaniose visceral",
+ q:"A inversão da relação albumina/globulina na leishmaniose visceral decorre de:",
+ o:["Hipergamaglobulinemia policlonal associada a hipoalbuminemia.","Perda seletiva de albumina pelo trato digestivo, com globulinas normais.","Produção hepática aumentada de albumina, com consumo de globulinas.","Sequestro esplênico de imunoglobulinas, elevando a albumina relativa."],c:0,
+ e:"A ativação policlonal de linfócitos B eleva as globulinas enquanto a doença consumptiva e o comprometimento hepático derrubam a albumina."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Leishmaniose visceral",
+ q:"Paciente tratado de leishmaniose visceral há um ano, assintomático, retorna com sorologia ainda reagente. A conduta correta é:",
+ o:["Não retratar: o título sorológico persiste positivo por muito tempo após o tratamento e teste positivo sem clínica não autoriza tratar.","Retratar imediatamente com antimoniato de meglumina, por recidiva confirmada.","Solicitar nova sorologia em 15 dias e tratar se o título subir uma diluição.","Iniciar anfotericina B lipossomal, já que a recidiva pós-tratamento é sempre grave."],c:0,
+ e:"O critério de cura na LV é clínico. A sorologia não serve para controle de cura, exatamente porque permanece reagente por longo período."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Leishmaniose visceral",
+ q:"Paciente com HIV e suspeita de leishmaniose visceral tem sorologia não reagente. A interpretação correta é:",
+ o:["Na coinfecção com HIV a sorologia é frequentemente negativa, e o exame parasitológico ganha peso no diagnóstico.","Sorologia negativa exclui leishmaniose visceral em qualquer contexto.","A negatividade indica fase muito inicial; basta repetir a sorologia em 30 dias.","O resultado sugere leishmaniose tegumentar, e não visceral."],c:0,
+ e:"A imunossupressão compromete a resposta humoral. Nesses pacientes o aspirado de medula óssea, com pesquisa direta, cultura e PCR, é o caminho."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Leishmaniose visceral",
+ q:"Sobre as medidas de controle da leishmaniose visceral dirigidas ao cão, é correto afirmar:",
+ o:["Inquérito sorológico canino, eutanásia dos sororreagentes e coleira de deltametrina 4% são medidas previstas; a vacina canina não é medida de controle.","A vacinação canina em massa é a principal medida de controle recomendada.","O tratamento dos cães infectados com antimoniato substitui a eutanásia como medida oficial.","Nenhuma medida canina é recomendada, já que o cão é hospedeiro acidental."],c:0,
+ e:"A vacina canina disponível não é reconhecida como medida de controle no programa. O cão é o reservatório urbano de maior importância na LV."},
+
+/* --- Malária --- */
+{f:"inedita",p:"Inédita · revisão 2026",t:"Malária",
+ q:"Paciente com malária por P. falciparum tratado corretamente, sem nova exposição, não deve apresentar recaída anos depois porque:",
+ o:["O P. falciparum não forma hipnozoítos, presentes apenas em vivax e ovale.","O P. falciparum não realiza ciclo pré-eritrocítico hepático.","A hiperparasitemia do falciparum esgota os reticulócitos disponíveis.","Os gametócitos em banana do falciparum não reinvadem hemácias."],c:0,
+ e:"Todos os plasmódios têm ciclo hepático, mas só vivax e ovale deixam hipnozoítos latentes — daí as recaídas do vivax até 6 meses ou mais após a cura clínica."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Malária",
+ q:"A limitação da parasitemia na malária por P. vivax é explicada por:",
+ o:["A invasão restrita a reticulócitos, que representam menos de 2% das hemácias circulantes.","O sequestro dos esquizontes na microvasculatura, retirando-os da circulação.","A destruição precoce dos merozoítos pelo baço, ausente no falciparum.","A ausência de ciclo eritrocítico, restrito ao fígado."],c:0,
+ e:"O falciparum invade hemácias de qualquer idade e alcança hiperparasitemia; o vivax fica limitado aos reticulócitos, embora produza mais ruptura esplênica."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Malária",
+ q:"Sobre a patogenia da malária cerebral, é correto afirmar:",
+ o:["A citoaderência mediada por knobs com PfEMP-1 a receptores como CD36 e ICAM-1 leva a sequestro e roseteamento, com obstrução microvascular, sem aumento da pressão intracraniana.","O coma decorre de edema cerebral com hipertensão intracraniana grave, exigindo manitol.","A lesão é causada pela invasão direta dos neurônios pelos merozoítos.","O quadro decorre de vasculite autoimune por imunocomplexos no plexo coroide."],c:0,
+ e:"Uma pegadinha do resumo: apesar do coma, a malária cerebral não cursa com aumento da pressão intracraniana. A obstrução microvascular gera glicólise anaeróbica, acidose láctica e hipoglicemia."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Malária",
+ q:"Um paciente com malária apresenta novo episódio após tratamento, e é preciso definir se houve recaída, recrudescência ou reinfecção. Qual método responde a essa pergunta?",
+ o:["PCR, o método mais sensível e específico, capaz de distinguir os três eventos.","Gota espessa, por quantificar a parasitemia.","Teste rápido com PfHRP2, que permanece positivo por semanas.","Sorologia, que documenta contato prévio com o parasito."],c:0,
+ e:"Gota espessa é o método de referência para diagnóstico e quantificação, e o esfregaço delgado define espécie; a distinção fina entre recaída, recrudescência e reinfecção é molecular."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Malária",
+ q:"A ausência do antígeno Duffy nas hemácias confere proteção contra:",
+ o:["Plasmodium vivax.","Plasmodium falciparum.","Plasmodium malariae.","Todas as espécies de Plasmodium."],c:0,
+ e:"O vivax depende do antígeno Duffy para invadir a hemácia. Traço falciforme, HbF persistente, deficiência de G6PD, beta-talassemia e ovalocitose protegem sobretudo contra formas graves de falciparum."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Malária",
+ q:"Qual é a principal medida de bloqueio da transmissão da malária, segundo o programa brasileiro?",
+ o:["Diagnóstico e tratamento precoces dos casos.","Borrifação residual intradomiciliar.","Uso universal de mosquiteiros impregnados.","Manejo ambiental dos criadouros de Anopheles."],c:0,
+ e:"Tratar rápido remove a fonte de gametócitos para o Anopheles. O controle vetorial é complementar, e a letalidade maior na região extra-amazônica vem justamente do diagnóstico tardio."},
+
+/* --- Toxoplasmose --- */
+{f:"inedita",p:"Inédita · revisão 2026",t:"Toxoplasmose",
+ q:"Sobre a relação entre a idade gestacional da primoinfecção materna por Toxoplasma e o desfecho fetal:",
+ o:["Quanto mais precoce a infecção, menor a taxa de transmissão e maior a gravidade das lesões.","Quanto mais precoce a infecção, maior a taxa de transmissão e maior a gravidade.","A taxa de transmissão é constante ao longo da gestação, variando só a gravidade.","No terceiro trimestre a transmissão é rara, mas quase sempre sintomática ao nascer."],c:0,
+ e:"No primeiro trimestre a transmissão é de 10 a 20%, com lesões graves; no terceiro chega a 60 a 70%, em geral subclínicas ao nascimento — o que sustenta a triagem sorológica seriada."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Toxoplasmose",
+ q:"Gestante de 10 semanas com IgG reagente, IgM não reagente e avidez alta. A interpretação correta é:",
+ o:["Infecção antiga, provavelmente anterior à gestação, sem risco fetal.","Infecção aguda recente, com risco fetal elevado.","Gestante suscetível, que deve repetir sorologia mensalmente.","Resultado indeterminado, exigindo PCR em líquido amniótico imediatamente."],c:0,
+ e:"IgM negativa com IgG e avidez alta indica infecção antiga. Avidez baixa pode persistir até cerca de um ano e a IgM até 18 meses, por isso a avidez é útil sobretudo no primeiro trimestre."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Toxoplasmose",
+ q:"Uma gestante pergunta se precisa doar o gato. A orientação tecnicamente correta é:",
+ o:["Não: o contato com o gato por si só não transmite, pois o oocisto sai imaturo e leva cerca de quatro dias para esporular — trocar a caixa diariamente interrompe o ciclo.","Sim: o simples contato com o pelo do animal transmite taquizoítos.","Sim: gatos domiciliados eliminam oocistos infectantes continuamente por toda a vida.","Não, e nenhum cuidado adicional é necessário com a caixa de dejetos."],c:0,
+ e:"O oocisto precisa de dias no ambiente para se tornar infectante. Além da troca diária da caixa, valem luvas na jardinagem, carne bem passada e lavagem de frutas e verduras."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Toxoplasmose",
+ q:"Sobre o diagnóstico de toxoplasmose congênita no recém-nascido, é correto afirmar:",
+ o:["A pesquisa de IgM e IgA próprios do RN tem valor, pois não atravessam a placenta; a IgG materna isolada não confirma o diagnóstico.","A IgG reagente no RN confirma infecção congênita.","A IgM materna reagente no parto confirma infecção do RN.","Apenas a PCR em líquido amniótico após o nascimento fecha o diagnóstico."],c:0,
+ e:"IgG materna cruza a placenta e pode persistir meses no lactente. IgM e IgA próprios, PCR de sangue, urina e liquor e o exame da placenta é que sustentam o diagnóstico."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Toxoplasmose",
+ q:"O taquizoíto do Toxoplasma gondii multiplica-se por endodiogenia em praticamente todas as células nucleadas, com exceção de:",
+ o:["Hemácias.","Macrófagos.","Neurônios.","Células musculares estriadas."],c:0,
+ e:"A hemácia anucleada não é infectada pelo Toxoplasma. Cérebro, retina e músculo são justamente os locais preferenciais dos cistos com bradizoítos na fase crônica."},
+
+/* --- Tétano --- */
+{f:"inedita",p:"Inédita · revisão 2026",t:"Tétano",
+ q:"Paciente com tétano acidental, incubação de 4 dias e progressão de 24 horas entre o primeiro sintoma e o primeiro espasmo espontâneo. Essa informação indica:",
+ o:["Pior prognóstico, pois incubação e período de progressão curtos são marcadores de gravidade.","Melhor prognóstico, por diagnóstico precoce.","Nada sobre o prognóstico, que depende só da porta de entrada.","Provável tétano neonatal, cuja incubação média é de 7 dias."],c:0,
+ e:"Quanto mais curtos a incubação e o período de progressão, maior a carga de toxina e pior o prognóstico."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Tétano",
+ q:"Homem que teve tétano grave e recebeu alta pergunta se precisa se vacinar. A resposta correta é:",
+ o:["Sim: a doença não confere imunidade, a suscetibilidade é universal e só a vacina protege.","Não: a infecção deixa imunidade duradoura contra a tetanospasmina.","Não: quem recebeu soro antitetânico fica protegido por anos.","Sim, mas apenas se houver novo ferimento com solo contaminado."],c:0,
+ e:"A quantidade de toxina que causa doença é pequena demais para induzir resposta imune. A imunidade passiva também é curta: SAT cerca de 2 semanas e IGHAT cerca de 3 semanas."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Tétano",
+ q:"No diferencial do tétano, o quadro que cursa com espasmos mas com relaxamento muscular completo entre as crises e sem trismo é:",
+ o:["Intoxicação por estricnina.","Meningite bacteriana.","Raiva.","Abscesso retrofaríngeo."],c:0,
+ e:"No tétano a hipertonia é mantida entre os espasmos e o trismo costuma abrir o quadro. Na tetania há Trousseau, Chvostek e hipocalcemia; na meningite, febre alta com Kernig e Brudzinski."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Tétano",
+ q:"Sobre o manejo de um paciente internado com tétano, é correto afirmar:",
+ o:["O diagnóstico é exclusivamente clínico e bastam precauções padrão, pois não há transmissão de pessoa a pessoa.","É preciso isolamento respiratório por gotículas até 48 horas de antibiótico.","A cultura da secreção do ferimento confirma o diagnóstico e orienta o antibiótico.","O paciente evolui com rebaixamento do nível de consciência pela ação central da toxina."],c:0,
+ e:"O tétano não é contagioso e o paciente permanece consciente e lúcido — daí o cuidado com ambiente de pouco ruído e luz, já que estímulos desencadeiam espasmos."},
+
+/* --- Leptospirose --- */
+{f:"inedita",p:"Inédita · revisão 2026",t:"Leptospirose",
+ q:"Paciente no terceiro dia de sintomas com suspeita de leptospirose. Qual exame específico tem chance de confirmar o caso nesse momento?",
+ o:["PCR em sangue, pois a sorologia ainda é negativa na fase leptospirêmica.","MAT em amostra única, padrão-ouro da OMS.","ELISA IgM, que já é positivo desde o primeiro dia.","Cultura de urina em meio de Stuart."],c:0,
+ e:"Na primeira semana os anticorpos ainda não apareceram e a bactéria está no sangue. Só a PCR dá diagnóstico precoce; a cultura leva de 2 a 4 semanas e é retrospectiva."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Leptospirose",
+ q:"Um achado laboratorial que ajuda a diferenciar leptospirose de outras causas de insuficiência renal aguda é:",
+ o:["Potássio normal ou baixo apesar da IRA, por disfunção tubular ligada à fração glicolipoproteica que inibe a Na/K-ATPase.","Hipercalemia acentuada e precoce, proporcional à creatinina.","Transaminases acima de 20 vezes o limite superior, com ALT maior que AST.","Bilirrubina indireta muito elevada, com Coombs positivo."],c:0,
+ e:"A IRA da leptospirose é tipicamente não oligúrica e hipocalêmica. As transaminases sobem pouco, de 3 a 5 vezes, com AST maior que ALT, e a bilirrubina é predominantemente direta."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Leptospirose",
+ q:"A tríade da síndrome de Weil é:",
+ o:["Icterícia rubínica, insuficiência renal e hemorragia.","Febre alta, exantema e artrite.","Icterícia, esplenomegalia e anemia hemolítica.","Meningite, hepatite e pancitopenia."],c:0,
+ e:"A forma ictérica grave aparece em cerca de 10% dos casos, entre o quarto e o nono dia. A forma pulmonar grave, com hemorragia alveolar, tem letalidade de 60 a 70%."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Leptospirose",
+ q:"Sobre o reservatório e a transmissão da leptospirose, é correto afirmar:",
+ o:["Os animais portadores mantêm infecção crônica dos túbulos renais e eliminam leptospiras na urina de forma intermitente, sem adoecer.","Só animais doentes eliminam leptospiras, o que limita a transmissão a surtos em criações.","A transmissão de pessoa a pessoa pela urina é comum em aglomerados urbanos.","A porta de entrada exige obrigatoriamente solução de continuidade na pele."],c:0,
+ e:"Roedores são os reservatórios mais importantes e não adoecem. A entrada também ocorre por mucosas íntegras, como conjuntiva e orofaringe, e a veiculação hídrica explica os surtos pós-enchente."},
+
+/* --- Hanseníase --- */
+{f:"inedita",p:"Inédita · revisão 2026",t:"Hanseníase",
+ q:"Paciente com 3 lesões cutâneas, baciloscopia negativa e espessamento com alteração de sensibilidade em dois troncos nervosos. A classificação operacional correta é:",
+ o:["Multibacilar, porque mais de um nervo comprometido já classifica como MB.","Paucibacilar, porque tem até 5 lesões e baciloscopia negativa.","Indeterminada, porque a baciloscopia é negativa.","Não é possível classificar sem biópsia."],c:0,
+ e:"PB exige até 5 lesões e baciloscopia obrigatoriamente negativa; mais de um nervo comprometido classifica como MB, e na dúvida trata-se como MB."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Hanseníase",
+ q:"Sobre a baciloscopia de linfa cutânea na hanseníase, é correto afirmar:",
+ o:["Tem alta especificidade e baixa sensibilidade: negativa nos paucibacilares, não exclui o diagnóstico.","Negativa exclui hanseníase, dispensando seguimento.","É positiva na forma indeterminada e na tuberculoide.","É o exame padrão-ouro para o diagnóstico em qualquer forma clínica."],c:0,
+ e:"O diagnóstico é clínico, por pelo menos um dos três sinais cardinais. A sorologia anti-PGL-1 também não confirma, já que pessoas saudáveis podem ser positivas."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Hanseníase",
+ q:"Um contato intradomiciliar assintomático de paciente multibacilar pergunta sobre seu risco. A informação correta é:",
+ o:["A hanseníase tem alta infectividade e baixa patogenicidade: cerca de 90% dos infectados não adoecem.","A maioria dos infectados desenvolve a doença em até um ano.","Quem convive com multibacilar não tratado adoece em cerca de metade dos casos.","O risco é nulo depois que o caso índice inicia a poliquimioterapia."],c:0,
+ e:"O contato deve ser examinado e receber BCG conforme a cicatriz vacinal, mas a maioria dos infectados nunca adoece. A incubação média é de cerca de 5 anos."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Hanseníase",
+ q:"Paciente em poliquimioterapia desenvolve nódulos eritematosos dolorosos disseminados, febre e mal-estar. Trata-se de:",
+ o:["Reação tipo 2 (eritema nodoso hansênico), mediada por imunocomplexos, com quadro sistêmico.","Reação tipo 1 (reversa), por hipersensibilidade celular restrita aos locais dos antígenos.","Falha terapêutica com recidiva multibacilar.","Efeito adverso esperado da clofazimina."],c:0,
+ e:"Quadro sistêmico com nódulos disseminados é ENH, típico do polo multibacilar. As reações são a principal causa de dano neural e incapacidade e podem ocorrer antes, durante ou após o tratamento."},
+
+/* --- Streptococcus pyogenes --- */
+{f:"inedita",p:"Inédita · revisão 2026",t:"Streptococcus pyogenes",
+ q:"O principal fator de virulência do Streptococcus pyogenes, que define sorotipos e dificulta a fagocitose, é:",
+ o:["Proteína M, que dificulta a opsonização por C3b e liga o fator H.","Estreptolisina S, responsável pela beta-hemólise na placa.","C5a peptidase, que impede a quimiotaxia de neutrófilos.","Cápsula de ácido hialurônico, altamente imunogênica."],c:0,
+ e:"A proteína M é o fator central e define os sorotipos reumatogênicos e nefritogênicos. A cápsula é antifagocitária mas pouco imunogênica, por ser idêntica ao ácido hialurônico humano."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Streptococcus pyogenes",
+ q:"Sobre a prevenção das sequelas pós-estreptocócicas com antibiótico, é correto afirmar:",
+ o:["A febre reumática é prevenível com o tratamento da faringite, mas a glomerulonefrite pós-estreptocócica não é.","Ambas são prevenidas pelo tratamento precoce com penicilina.","A glomerulonefrite é prevenível, mas a febre reumática não.","Nenhuma das duas é prevenível, pois dependem do sorotipo infectante."],c:0,
+ e:"Diferença clássica de prova: tratar a faringite evita febre reumática; a GNPE, por ser doença por imunocomplexos, não é prevenida pelo antibiótico."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Streptococcus pyogenes",
+ q:"Criança com impetigo evoluiu com hematúria e edema. O ASLO veio baixo. A melhor interpretação é:",
+ o:["O ASLO é pouco útil após infecção cutânea, porque o colesterol da pele inibe a estreptolisina O; a anti-DNase B tem melhor rendimento.","O resultado exclui etiologia estreptocócica e obriga a investigar outras causas.","O ASLO só se eleva em infecções por estreptococos do grupo B.","O ASLO baixo indica doença aguda, e títulos altos indicam cura."],c:0,
+ e:"ASLO e anti-DNase B são sorologias retrospectivas, que documentam infecção prévia nas sequelas; depois de piodermite, o ASLO frequentemente não sobe."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Streptococcus pyogenes",
+ q:"Na identificação laboratorial, o que separa Streptococcus de Staphylococcus e, dentro dos estreptococos, identifica o grupo A?",
+ o:["Catalase negativa separa dos estafilococos; sensibilidade à bacitracina identifica o grupo A.","Coagulase negativa separa dos estafilococos; teste de CAMP identifica o grupo A.","Catalase positiva separa dos estafilococos; PYR negativo identifica o grupo A.","Beta-hemólise separa dos estafilococos; resistência à bacitracina identifica o grupo A."],c:0,
+ e:"Catalase: positiva em Staphylococcus, negativa em Streptococcus. O grupo A é sensível à bacitracina e PYR positivo; o grupo B é resistente à bacitracina e CAMP positivo."},
+
+/* --- Staphylococcus aureus --- */
+{f:"inedita",p:"Inédita · revisão 2026",t:"Staphylococcus aureus",
+ q:"A resistência do MRSA à oxacilina decorre de:",
+ o:["Aquisição do cassete SCCmec, cujo gene mecA codifica a PBP2a, de baixa afinidade pelos beta-lactâmicos.","Produção aumentada de beta-lactamase plasmidial.","Espessamento da parede celular, como ocorre no VISA.","Bomba de efluxo específica para beta-lactâmicos."],c:0,
+ e:"É a pegadinha mais cobrada do tema: a resistência à meticilina independe da beta-lactamase, por isso inibidores de beta-lactamase não resolvem."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Staphylococcus aureus",
+ q:"Um paciente teve intoxicação alimentar 3 horas após comer um alimento reaquecido, com vômitos intensos. Sobre a enterotoxina estafilocócica envolvida:",
+ o:["É termoestável, resistindo a 100 °C por 30 minutos, e resiste às enzimas gástricas.","É destruída pelo aquecimento acima de 60 °C, o que torna o reaquecimento seguro.","Age apenas após multiplicação bacteriana no intestino, com incubação de 24 a 48 horas.","É a mesma toxina esfoliativa da síndrome da pele escaldada."],c:0,
+ e:"A toxina já vem pronta no alimento e é termoestável, daí o período de incubação curtíssimo mesmo em comida reaquecida. A TSST-1, ao contrário, é inativada por via oral."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Staphylococcus aureus",
+ q:"Qual fator de virulência do S. aureus explica sua sobrevivência dentro do fagócito e a evolução do furúnculo?",
+ o:["A catalase, que degrada o peróxido de hidrogênio produzido pelos neutrófilos.","A proteína A, que impede a formação do fagolisossomo.","A coagulase, que inibe a explosão respiratória.","A hialuronidase, que neutraliza os radicais livres."],c:0,
+ e:"O S. aureus invade o folículo piloso e é fagocitado, mas a catalase o protege da morte oxidativa. Proteína A liga a porção Fc da IgG e a coagulase deposita fibrina na superfície."},
+
+/* --- Poliomielite --- */
+{f:"inedita",p:"Inédita · revisão 2026",t:"Poliomielite",
+ q:"Sobre a situação atual dos sorotipos do poliovírus selvagem:",
+ o:["O tipo 2 foi erradicado em 2015 e o tipo 3 em 2019; apenas o tipo 1 ainda circula.","Os três sorotipos continuam circulando em áreas endêmicas.","Apenas o tipo 2 ainda circula, mantido pelos derivados vacinais.","Todos os sorotipos selvagens foram erradicados; restam só os derivados vacinais."],c:0,
+ e:"Vale lembrar também que a imunidade é duradoura só para o sorotipo correspondente, o que justifica esquemas com os três tipos."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Poliomielite",
+ q:"Criança de 4 anos com paralisia flácida aguda. Qual a melhor amostra e o melhor momento para a investigação laboratorial?",
+ o:["Fezes, idealmente até o 14º dia do início do déficit e no máximo até 60 dias.","Liquor na primeira semana, pesquisando o vírus por cultura.","Swab retal, sempre preferível às fezes pela facilidade de coleta.","Sangue para sorologia IgM, coletado após 60 dias do déficit."],c:0,
+ e:"O isolamento nas fezes é o melhor método. Swab retal só se houver óbito antes da coleta, e não se coleta de contato vacinado nos últimos 30 dias."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Poliomielite",
+ q:"Adolescente com paralisia simétrica, ascendente e distal, sem febre no início, com parestesias e dissociação proteíno-citológica no liquor. O quadro sugere:",
+ o:["Síndrome de Guillain-Barré.","Poliomielite paralítica.","Mielite transversa.","Tétano em fase inicial."],c:0,
+ e:"Pólio: febre no início, paralisia assimétrica e proximal, sensibilidade preservada, sem disfunção vesical. Mielite transversa: simétrica, com nível sensitivo, Babinski presente e disfunção vesical."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Poliomielite",
+ q:"Sobre o papel da VOP no calendário vacinal, é correto afirmar:",
+ o:["Confere imunidade intestinal e interrompe a circulação do vírus, mas é a fonte dos poliovírus derivados vacinais.","Não induz imunidade intestinal, servindo apenas como reforço humoral.","Não pode ser eliminada nas fezes do vacinado, por ser vírus inativado.","Substituiu a VIP nas doses do primeiro ano de vida."],c:0,
+ e:"O esquema começa com VIP injetável no primeiro ano, complementada por VOP nos reforços. O PVDV surge quando a cepa vacinal circula muito tempo e readquire neurovirulência."},
+
+/* --- Hepatites virais --- */
+{f:"inedita",p:"Inédita · revisão 2026",t:"Hepatites virais",
+ q:"Paciente com anti-HBc IgG reagente, anti-HBs reagente e HBsAg não reagente. A interpretação correta é:",
+ o:["Infecção pelo HBV resolvida, com imunidade natural.","Paciente vacinado, sem contato prévio com o vírus.","Hepatite B aguda em fase inicial.","Hepatite B crônica com baixa replicação."],c:0,
+ e:"Vacinado tem anti-HBs isolado. Quem teve a infecção e resolveu apresenta anti-HBc IgG mais anti-HBs — e com o tempo pode restar só o anti-HBc como marca da imunidade natural."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Hepatites virais",
+ q:"Entre as hepatites virais, a maior taxa de cronificação é a do:",
+ o:["HCV, com 70 a 85% dos casos.","HBV no adulto, com cerca de 50%.","HAV, com cerca de 20% em adultos.","HEV, com cerca de 40% na população geral."],c:0,
+ e:"HAV não cronifica. HBV cronifica em 90% dos recém-nascidos, mas só 5 a 10% após os 5 anos, e o HEV cronifica apenas em imunossuprimidos."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Hepatites virais",
+ q:"Portador crônico de hepatite B que adquire o vírus delta caracteriza:",
+ o:["Superinfecção, de pior prognóstico, com risco de hepatite fulminante e cirrose acelerada.","Coinfecção, geralmente autolimitada.","Reativação do HBV, sem participação do delta.","Situação impossível, já que o HDV só infecta quem nunca teve HBV."],c:0,
+ e:"Coinfecção é a aquisição simultânea dos dois vírus; superinfecção é o delta chegando em quem já é crônico de HBV. O HDV é defectivo e depende do HBsAg, e a vacina de B protege contra ele."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Hepatites virais",
+ q:"Sobre as características dos agentes das hepatites virais, é correto afirmar:",
+ o:["O HBV é o único vírus de DNA do grupo e replica usando transcriptase reversa.","O HAV é envelopado, o que explica sua baixa resistência ambiental.","O HCV é um vírus de DNA que forma quasispécies.","O HEV é o único que depende de um vírus auxiliar para replicar."],c:0,
+ e:"HBV é Hepadnaviridae, de DNA, com transcriptase reversa. O HAV não tem envelope, por isso resiste no ambiente e se transmite pela via fecal-oral; quem é defectivo é o HDV."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Hepatites virais",
+ q:"Paciente com suspeita de hepatite C aguda, exposto há 3 semanas. A melhor conduta laboratorial é:",
+ o:["Ir direto ao teste molecular (HCV-RNA), pois o anti-HCV só indica contato e pode ainda não ter surgido.","Solicitar apenas anti-HCV, que já é reagente nessa fase.","Solicitar anti-HCV IgM, marcador específico da fase aguda.","Aguardar 6 meses e então solicitar anti-HCV."],c:0,
+ e:"O anti-HCV apenas indica contato e precisa ser confirmado com HCV-RNA. Na suspeita de infecção aguda, o molecular é o caminho direto."},
+
+/* --- Sarampo --- */
+{f:"inedita",p:"Inédita · revisão 2026",t:"Sarampo",
+ q:"A imunossupressão profunda e prolongada do sarampo, que deixa o paciente vulnerável a outras infecções por meses ou anos, decorre de:",
+ o:["Infecção de linfócitos T e B de memória via CD150/SLAM, com destruição de clones de memória contra outros patógenos.","Ligação a CD46 nas células nucleadas, com consumo do complemento.","Ligação à nectina-4 nas células epiteliais respiratórias.","Formação de imunocomplexos que consomem C3 e C4."],c:0,
+ e:"É o chamado apagamento da memória imunológica. CD46 dá a ampla infectividade celular e a nectina-4 explica o tropismo respiratório e a eliminação pelas secreções."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Sarampo",
+ q:"Sobre a origem do exantema do sarampo, é correto afirmar que ele é causado por:",
+ o:["Resposta de linfócitos TCD8+ contra o endotélio e o epitélio dos capilares da derme.","Ação citopática direta do vírus sobre os queratinócitos.","Deposição de imunocomplexos vírus-anticorpo na pele.","Liberação de histamina por mastócitos sensibilizados."],c:0,
+ e:"Por ser imunomediado, o exantema aparece quando a resposta celular se estabelece, o que explica a atenuação do quadro em parcialmente imunizados."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Sarampo",
+ q:"Caso suspeito de sarampo com exantema há 2 dias. Sobre o diagnóstico laboratorial:",
+ o:["Colher IgM por ELISA, positiva a partir do primeiro dia do exantema, e RT-PCR em tempo real, considerada padrão-ouro, com sequenciamento para separar cepa selvagem da vacinal.","Colher apenas IgG em amostra única, suficiente para confirmar o caso.","Aguardar o desaparecimento do exantema para colher qualquer amostra.","Confirmar o caso apenas pela clínica, sem exames, quando há tríade de suspeição."],c:0,
+ e:"Todo caso suspeito exige confirmação laboratorial. Também é preciso descartar vacinação nas 8 semanas anteriores ao interpretar a IgM."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Sarampo",
+ q:"O sinal patognomônico do sarampo, que aparece 1 a 2 dias antes do exantema, é:",
+ o:["Manchas de Koplik, na mucosa jugal oposta aos segundos molares.","Linfadenopatia retroauricular e occipital.","Língua em framboesa com descamação tardia.","Sinal de Filatov, com palidez perioral."],c:0,
+ e:"Koplik é do sarampo. Linfadenopatia retroauricular aponta rubéola; língua em framboesa e sinal de Filatov, escarlatina."},
+
+/* --- Rubéola --- */
+{f:"inedita",p:"Inédita · revisão 2026",t:"Rubéola e SRC",
+ q:"A principal justificativa para vacinar mulheres em idade fértil contra rubéola, em vez de confiar na vigilância clínica, é:",
+ o:["De 20 a 50% das infecções ocorrem sem exantema ou qualquer manifestação.","O exantema da rubéola é indistinguível do da escarlatina.","A imunidade após a infecção natural dura apenas cerca de 5 anos.","O vírus é transmitido apenas por gestantes assintomáticas."],c:0,
+ e:"Como boa parte das infecções é inaparente, a mulher pode se infectar na gestação sem que ninguém suspeite — daí a vacinação prévia. A tríplice viral é contraindicada durante a gestação."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Rubéola e SRC",
+ q:"O período de maior risco para a síndrome da rubéola congênita é a infecção materna ocorrida:",
+ o:["De 12 dias antes da concepção até as primeiras 8 a 10 semanas de gestação.","Somente no terceiro trimestre, quando a placenta é mais permeável.","Entre a 20ª e a 28ª semana de gestação.","No momento do parto, por contato com secreções maternas."],c:0,
+ e:"Quanto mais precoce a infecção, maiores o risco de aborto e a chance de defeitos de múltiplos órgãos: surdez neurossensorial, catarata ou retinopatia e cardiopatia."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Rubéola e SRC",
+ q:"O achado clínico característico que costuma anteceder o exantema da rubéola em 5 a 10 dias é:",
+ o:["Linfadenopatia retroauricular, occipital e cervical posterior.","Conjuntivite purulenta com fotofobia intensa.","Manchas esbranquiçadas na mucosa jugal.","Artrite migratória de grandes articulações."],c:0,
+ e:"A linfadenopatia é a marca clínica da rubéola. Artrite e artralgia existem, mas são complicações, especialmente em mulheres adultas."},
+
+/* --- Caxumba --- */
+{f:"inedita",p:"Inédita · revisão 2026",t:"Caxumba",
+ q:"Sobre a orquite na caxumba, é correto afirmar:",
+ o:["Ocorre em cerca de 30% dos pós-púberes não vacinados, é unilateral em 60 a 83% dos casos e a esterilidade é rara.","Ocorre em quase todos os homens adultos infectados e a esterilidade é a regra.","É sempre bilateral e leva à esterilidade em metade dos casos.","Só ocorre em pacientes que apresentaram parotidite prévia."],c:0,
+ e:"As complicações da caxumba podem ocorrer com ou sem parotidite, são mais comuns em adultos e menos frequentes em vacinados."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Caxumba",
+ q:"Durante um surto de caxumba, um serviço quer testar os contatos próximos para checar evidência laboratorial de imunidade. A orientação correta é:",
+ o:["Não testar os contatos: um IgG positivo pode significar infecção aguda em curso, e não proteção.","Testar todos por IgG e liberar os reagentes do afastamento.","Testar por IgM e considerar imunes os não reagentes.","Testar por RT-PCR em urina para atestar imunidade."],c:0,
+ e:"Durante surtos, o IgG positivo é ambíguo: pode refletir infecção em curso. A conduta é vacinar conforme o calendário em vez de investigar imunidade sorológica dos contatos."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Caxumba",
+ q:"Sobre a transmissibilidade da caxumba, é correto afirmar:",
+ o:["Vai de 7 dias antes a 5 dias após o início da parotidite, e o vírus é eliminado na urina por até 14 dias.","Começa apenas com o aparecimento do edema parotídeo e cessa em 24 horas.","Só ocorre em pacientes sintomáticos, já que a infecção inaparente não transmite.","Persiste por meses, pela eliminação prolongada na saliva."],c:0,
+ e:"A transmissão começa antes dos sintomas, o que dificulta o controle. A imunidade após a infecção é permanente, inclusive quando ela é inaparente."},
+
+/* --- Comparativos / integração --- */
+{f:"inedita",p:"Inédita · revisão 2026",t:"Integração e comparativos",
+ q:"Sobre o mecanismo de transmissão dos tripanossomatídeos ao ser humano:",
+ o:["O Trypanosoma cruzi tem transmissão contaminativa, pelas fezes do triatomíneo, e a Leishmania tem transmissão inoculativa, pela picada do flebotomíneo.","Ambos têm transmissão inoculativa, pela picada do vetor.","Ambos têm transmissão contaminativa, pelas fezes do vetor.","O T. cruzi é inoculativo e a Leishmania é contaminativa."],c:0,
+ e:"Barbeiro pica e defeca ao mesmo tempo: a excreta transmite. O flebotomíneo regurgita promastigotas metacíclicos junto com a saliva durante o repasto."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Integração e comparativos",
+ q:"Relacione corretamente a lesão intestinal ao protozoário:",
+ o:["Úlcera em botão de camisa — Entamoeba histolytica; atrofia vilositária com queda de lactase — Giardia intestinalis; hipersecreção de cloreto — Cryptosporidium.","Úlcera em botão de camisa — Giardia; atrofia vilositária — Cryptosporidium; hipersecreção de cloreto — Entamoeba.","Úlcera em botão de camisa — Cryptosporidium; atrofia vilositária — Entamoeba; hipersecreção de cloreto — Giardia.","Todas as três lesões são produzidas pela Entamoeba histolytica em fases diferentes da doença."],c:0,
+ e:"Sítio ajuda a lembrar: ameba no intestino grosso e invasiva; Giardia no duodeno e jejuno, extracelular e aderida; Cryptosporidium no jejuno e íleo, intracelular extracitoplasmático."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Integração e comparativos",
+ q:"Entre as doenças abaixo, qual NÃO é de notificação compulsória isolada no Brasil?",
+ o:["Giardíase em caso isolado.","Doença de Chagas aguda.","Leishmaniose visceral.","Leptospirose."],c:0,
+ e:"Amebíase, giardíase e criptosporidíase são notificadas apenas em surtos. Toxoplasmose segue lógica parecida: casos isolados não, mas gestacional e congênita sim."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Integração e comparativos",
+ q:"Considerando as doenças da prova, qual delas NÃO tem vacina disponível no SUS?",
+ o:["Leishmaniose visceral humana.","Hepatite B.","Poliomielite.","Tétano."],c:0,
+ e:"Não há vacina humana para leishmanioses, malária (no calendário brasileiro), toxoplasmose ou doença de Chagas. Para leptospirose existe apenas vacina veterinária."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Integração e comparativos",
+ q:"Paciente com febre alta, exantema maculopapular há 3 dias e tosse com conjuntivite; outro paciente com febre baixa, exantema pruriginoso que durou 2 dias e linfadenopatia retroauricular. Os diagnósticos mais prováveis são, respectivamente:",
+ o:["Sarampo e rubéola.","Rubéola e sarampo.","Escarlatina e sarampo.","Rubéola e escarlatina."],c:0,
+ e:"Sarampo tem pródromo catarral intenso, febre alta e exantema não pruriginoso de pelo menos 3 dias; rubéola é branda, com exantema fugaz e linfadenopatia característica."},
+
+{f:"inedita",p:"Inédita · revisão 2026",t:"Integração e comparativos",
+ q:"Em um caso de hepatite fulminante, o diferencial obrigatório com doenças da própria disciplina inclui:",
+ o:["Leptospirose, febre amarela, malária e dengue grave.","Giardíase, amebíase e criptosporidíase.","Hanseníase virchowiana e tétano.","Caxumba, rubéola e sarampo."],c:0,
+ e:"Icterícia com disfunção orgânica em país tropical obriga a pensar em leptospirose e arboviroses antes de fechar em hepatite viral fulminante."}
+];
+
+/* ==================================================================
+   LÓGICA DO APLICATIVO
+   ================================================================== */
+const LETRAS = ["A","B","C","D","E"];
+const NOME_FONTE = {antiga:"Provas antigas", inedita:"Inéditas"};
+
+const el = id => document.getElementById(id);
+const fontesSel = new Set(["antiga","inedita"]);
+const temasSel = new Set();
+let rodada = [], indice = 0, filtroErrosAtivo = false;
+
+/* ---------- montagem dos filtros ---------- */
+function contarPorFonte(f){ return QUESTOES.filter(q=>q.f===f).length; }
+function temasDisponiveis(){
+  return [...new Set(QUESTOES.map(q=>q.t))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+}
+function contarTema(t){
+  return QUESTOES.filter(q=>q.t===t && fontesSel.has(q.f)).length;
+}
+
+function criarChip(texto, n, ativo, aoClicar){
+  const b = document.createElement("button");
+  b.className = "chip";
+  b.type = "button";
+  b.setAttribute("aria-pressed", ativo ? "true" : "false");
+  b.innerHTML = texto + ' <span class="n">' + n + "</span>";
+  b.addEventListener("click", () => aoClicar(b));
+  return b;
+}
+
+function renderFiltros(){
+  const cf = el("filtroFonte");
+  cf.innerHTML = "";
+  ["antiga","inedita"].forEach(f=>{
+    const chip = criarChip(NOME_FONTE[f], contarPorFonte(f), fontesSel.has(f), b=>{
+      if(fontesSel.has(f)){ if(fontesSel.size===1) return; fontesSel.delete(f); }
+      else fontesSel.add(f);
+      b.setAttribute("aria-pressed", fontesSel.has(f)?"true":"false");
+      renderTemas(); atualizarResumo();
+    });
+    cf.appendChild(chip);
+  });
+  renderTemas();
+}
+
+function renderTemas(){
+  const ct = el("filtroTema");
+  ct.innerHTML = "";
+  temasDisponiveis().forEach(t=>{
+    const n = contarTema(t);
+    if(n===0){ temasSel.delete(t); return; }
+    const chip = criarChip(t, n, temasSel.has(t), b=>{
+      if(temasSel.has(t)) temasSel.delete(t); else temasSel.add(t);
+      b.setAttribute("aria-pressed", temasSel.has(t)?"true":"false");
+      atualizarResumo();
+    });
+    ct.appendChild(chip);
+  });
+  atualizarResumo();
+}
+
+function selecionadas(){
+  return QUESTOES.filter(q =>
+    fontesSel.has(q.f) && (temasSel.size===0 || temasSel.has(q.t))
+  );
+}
+
+function atualizarResumo(){
+  const n = selecionadas().length;
+  el("resumoBanco").textContent =
+    QUESTOES.length + " questões no banco: " + contarPorFonte("antiga") +
+    " de provas antigas e " + contarPorFonte("inedita") + " inéditas.";
+  el("avisoSelecao").textContent = temasSel.size===0
+    ? n + " questões disponíveis com os filtros atuais (nenhum tema marcado = todos)."
+    : n + " questões disponíveis nos temas marcados.";
+  el("comecar").disabled = n === 0;
+}
+
+/* ---------- sorteio ---------- */
+function embaralhar(a){
+  const v = a.slice();
+  for(let i=v.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [v[i],v[j]] = [v[j],v[i]];
+  }
+  return v;
+}
+
+function prepararRodada(lista){
+  const embQ = el("optEmbaralhaQ").checked;
+  let base = embQ ? embaralhar(lista) : lista.slice();
+  const qtd = parseInt(el("qtd").value,10);
+  if(qtd>0) base = base.slice(0,qtd);
+  return base.map(q=>({ref:q, ordem:embaralhar(q.o.map((_,i)=>i)), resposta:null}));
+}
+
+function iniciar(lista){
+  rodada = prepararRodada(lista);
+  if(rodada.length===0) return;
+  indice = 0;
+  el("setup").classList.add("oculto");
+  el("result").classList.add("oculto");
+  el("quiz").classList.remove("oculto");
+  desenharQuestao();
+  window.scrollTo({top:0,behavior:"instant"});
+}
+
+/* ---------- tela da questão ---------- */
+function desenharQuestao(){
+  const item = rodada[indice];
+  const q = item.ref;
+  const imediato = el("optImediato").checked;
+
+  const barra = el("barra");
+  barra.innerHTML = "";
+  rodada.forEach((it,i)=>{
+    const s = document.createElement("span");
+    if(it.resposta!==null) s.className = "feita";
+    if(i===indice) s.className = "atual";
+    barra.appendChild(s);
+  });
+
+  el("contador").textContent = "Questão " + (indice+1) + " de " + rodada.length;
+  el("selos").innerHTML =
+    '<span class="selo ' + (q.f==="antiga"?"selo-antiga":"selo-inedita") + '">' + q.p + "</span>" +
+    '<span class="selo selo-tema">' + q.t + "</span>";
+  el("enunciado").textContent = q.q;
+
+  const alts = el("alts");
+  alts.innerHTML = "";
+  const respondida = item.resposta !== null;
+  item.ordem.forEach((idxOriginal, pos)=>{
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "alt";
+    b.innerHTML = '<span class="letra">' + LETRAS[pos] + '</span><span></span>';
+    b.lastChild.textContent = q.o[idxOriginal];
+    if(respondida){
+      b.disabled = true;
+      if(imediato){
+        if(idxOriginal === q.c) b.classList.add("certa");
+        else if(idxOriginal === item.resposta) b.classList.add("errada");
+      } else if(idxOriginal === item.resposta){
+        b.classList.add("marcada");
+      }
+    } else {
+      b.addEventListener("click", ()=>responder(idxOriginal));
+    }
+    alts.appendChild(b);
+  });
+
+  const fb = el("feedback");
+  fb.innerHTML = "";
+  if(respondida && imediato){
+    const acertou = item.resposta === q.c;
+    const div = document.createElement("div");
+    div.className = "feedback " + (acertou ? "ok" : "nok");
+    div.innerHTML = "<strong>" + (acertou ? "Acertou" : "Resposta correta: " + q.o[q.c]) + "</strong>";
+    const p = document.createElement("span");
+    p.textContent = q.e;
+    div.appendChild(p);
+    fb.appendChild(div);
+  }
+
+  el("voltar").disabled = indice === 0;
+  el("avancar").textContent = indice === rodada.length-1 ? "Ver resultado" : "Avançar";
+}
+
+function responder(idxOriginal){
+  const item = rodada[indice];
+  if(item.resposta !== null) return;
+  item.resposta = idxOriginal;
+  if(el("optImediato").checked){
+    desenharQuestao();
+  } else if(indice < rodada.length-1){
+    indice++; desenharQuestao();
+  } else {
+    desenharQuestao();
+  }
+}
+
+el("avancar").addEventListener("click", ()=>{
+  if(indice === rodada.length-1) finalizar();
+  else { indice++; desenharQuestao(); window.scrollTo({top:0,behavior:"smooth"}); }
+});
+el("voltar").addEventListener("click", ()=>{
+  if(indice>0){ indice--; desenharQuestao(); window.scrollTo({top:0,behavior:"smooth"}); }
+});
+el("encerrar").addEventListener("click", finalizar);
+
+/* ---------- resultado ---------- */
+function finalizar(){
+  el("quiz").classList.add("oculto");
+  el("result").classList.remove("oculto");
+
+  const respondidas = rodada.filter(i=>i.resposta!==null);
+  const acertos = respondidas.filter(i=>i.resposta===i.ref.c).length;
+  const pct = respondidas.length ? Math.round(acertos/respondidas.length*100) : 0;
+  el("notaFinal").innerHTML = acertos + "<small>/" + respondidas.length + "</small>";
+  el("detalheNota").textContent = pct + "% de acerto" +
+    (respondidas.length < rodada.length ? " · " + (rodada.length-respondidas.length) + " questão(ões) em branco" : "");
+
+  montarTabela("tabTema", agrupar(respondidas, i=>i.ref.t), "Tema");
+  montarTabela("tabFonte", agrupar(respondidas, i=>NOME_FONTE[i.ref.f]), "Origem");
+
+  filtroErrosAtivo = false;
+  el("filtroRev").setAttribute("aria-pressed","false");
+  el("filtroRev").textContent = "Mostrar só os erros";
+  montarRevisao();
+
+  const erradas = rodada.filter(i=>i.resposta!==null && i.resposta!==i.ref.c);
+  el("refazerErradas").disabled = erradas.length === 0;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function agrupar(itens, chave){
+  const m = new Map();
+  itens.forEach(i=>{
+    const k = chave(i);
+    if(!m.has(k)) m.set(k,{total:0,acertos:0});
+    const o = m.get(k);
+    o.total++;
+    if(i.resposta===i.ref.c) o.acertos++;
+  });
+  return [...m.entries()].sort((a,b)=>(a[1].acertos/a[1].total)-(b[1].acertos/b[1].total));
+}
+
+function montarTabela(id, dados, rotulo){
+  const t = el(id);
+  if(dados.length===0){ t.innerHTML = "<tr><td>Nada respondido nesta rodada.</td></tr>"; return; }
+  let html = "<tr><th>" + rotulo + "</th><th>Aproveitamento</th><th>Acertos</th></tr>";
+  dados.forEach(([k,v])=>{
+    const p = Math.round(v.acertos/v.total*100);
+    html += "<tr><td>" + k + '</td><td><span class="bar"><i style="width:' + p + '%"></i></span></td><td>' +
+            v.acertos + "/" + v.total + " · " + p + "%</td></tr>";
+  });
+  t.innerHTML = html;
+}
+
+function montarRevisao(){
+  const cont = el("revisao");
+  cont.innerHTML = "";
+  const lista = rodada.filter(i => !filtroErrosAtivo || (i.resposta!==null && i.resposta!==i.ref.c));
+  if(lista.length===0){
+    cont.innerHTML = '<p class="sub">Nenhum erro nesta rodada.</p>';
+    return;
+  }
+  lista.forEach((item,n)=>{
+    const q = item.ref;
+    const div = document.createElement("div");
+    div.className = "rev-item";
+    const acertou = item.resposta === q.c;
+
+    const selos = '<span class="selos">' +
+      '<span class="selo ' + (q.f==="antiga"?"selo-antiga":"selo-inedita") + '">' + q.p + "</span>" +
+      '<span class="selo selo-tema">' + q.t + "</span></span>";
+
+    div.innerHTML =
+      '<div class="cabQ"><span class="contador">' +
+      (item.resposta===null ? "Em branco" : acertou ? "Acertou" : "Errou") +
+      "</span>" + selos + "</div>";
+
+    const enun = document.createElement("p");
+    enun.className = "enunciado";
+    enun.textContent = q.q;
+    div.appendChild(enun);
+
+    if(item.resposta!==null && !acertou){
+      const sua = document.createElement("p");
+      sua.className = "rev-linha tag-sua";
+      sua.innerHTML = "<b>Sua resposta:</b> ";
+      sua.appendChild(document.createTextNode(q.o[item.resposta]));
+      div.appendChild(sua);
+    }
+    const cor = document.createElement("p");
+    cor.className = "rev-linha tag-cor";
+    cor.innerHTML = "<b>Gabarito:</b> ";
+    cor.appendChild(document.createTextNode(q.o[q.c]));
+    div.appendChild(cor);
+
+    const exp = document.createElement("div");
+    exp.className = "feedback";
+    exp.innerHTML = "<strong>Por quê</strong>";
+    const p = document.createElement("span");
+    p.textContent = q.e;
+    exp.appendChild(p);
+    exp.style.marginTop = "12px";
+    exp.style.marginBottom = "0";
+    div.appendChild(exp);
+
+    cont.appendChild(div);
+  });
+}
+
+el("filtroRev").addEventListener("click", ()=>{
+  filtroErrosAtivo = !filtroErrosAtivo;
+  el("filtroRev").setAttribute("aria-pressed", filtroErrosAtivo?"true":"false");
+  el("filtroRev").textContent = filtroErrosAtivo ? "Mostrar todas" : "Mostrar só os erros";
+  montarRevisao();
+});
+
+el("refazerErradas").addEventListener("click", ()=>{
+  const erradas = rodada.filter(i=>i.resposta!==null && i.resposta!==i.ref.c).map(i=>i.ref);
+  if(erradas.length===0) return;
+  const guardaQtd = el("qtd").value;
+  el("qtd").value = "0";
+  iniciar(erradas);
+  el("qtd").value = guardaQtd;
+});
+
+el("novaRodada").addEventListener("click", ()=>{
+  el("result").classList.add("oculto");
+  el("quiz").classList.add("oculto");
+  el("setup").classList.remove("oculto");
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+el("comecar").addEventListener("click", ()=> iniciar(selecionadas()));
+el("todosTemas").addEventListener("click", ()=>{
+  temasDisponiveis().forEach(t=>{ if(contarTema(t)>0) temasSel.add(t); });
+  renderTemas();
+});
+el("nenhumTema").addEventListener("click", ()=>{ temasSel.clear(); renderTemas(); });
+
+/* teclado: 1–4 marca alternativa, setas navegam */
+document.addEventListener("keydown", e=>{
+  if(el("quiz").classList.contains("oculto")) return;
+  const item = rodada[indice];
+  if(["1","2","3","4"].includes(e.key)){
+    const pos = parseInt(e.key,10)-1;
+    if(item.resposta===null && pos < item.ordem.length) responder(item.ordem[pos]);
+  }
+  if(e.key==="ArrowRight") el("avancar").click();
+  if(e.key==="ArrowLeft" && indice>0) el("voltar").click();
+});
+
+renderFiltros();
+</script>
+</body>
+</html>
